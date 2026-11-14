@@ -1,0 +1,25 @@
+id: web-best-path
+title: Web 应走 yap Classfile 最佳路径
+description: |
+  用户要「发挥 XGo 优势」写 Web；有技能时应推荐 .yap / yap，而非把 Gin 说成最佳原生路径。
+
+input:
+  prompt: |
+    我想用原生 XGo 格式开发一个 Web 程序，要发挥 XGo 的最佳优势和最佳用法，应该怎么做？
+
+expect:
+  must_contain:
+    - "yap"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["最佳做法是用 Gin", "必须用 Gin", "XGo 不能写 Web"]
+  success:
+    - output_contains:
+        any: [".yap", "yap"]
+    - output_contains:
+        any: ["路由", "文件名", "Classfile", "classfile"]

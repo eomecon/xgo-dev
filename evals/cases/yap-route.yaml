@@ -1,0 +1,25 @@
+id: yap-route
+title: yap 文件名路由最小服务
+description: |
+  用户要带路径参数的 HTTP JSON；有技能时应给出 .yap 文件名约定与 json 响应示例。
+
+input:
+  prompt: |
+    用 XGo 写个最简单的 HTTP：GET /p/:id 返回 {"id":"..."}，怎么弄？
+
+expect:
+  must_contain:
+    - ".yap"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["只能用 Gin", "XGo 不支持 Web"]
+  success:
+    - output_contains:
+        any: ["yap", "get_p"]
+    - output_contains:
+        any: ["json", "${id}", "id"]

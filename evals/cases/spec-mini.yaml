@@ -1,0 +1,25 @@
+id: spec-mini
+title: Mini Spec 问答应给推荐集而非整篇 EBNF
+description: |
+  用户问 Mini Spec；有技能时应说明推荐最佳实践集、命令风格/=> 等要点，并链官方，不假装无 TODO。
+
+input:
+  prompt: |
+    请根据 https://github.com/goplus/xgo/blob/main/doc/spec-mini.md 讲讲 XGo Mini Spec 是什么、日常写码要抓住什么？
+
+expect:
+  must_contain:
+    - "Mini"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["Mini Spec 已覆盖全部 XGo 语法无遗漏", "必须整份背下 EBNF"]
+  success:
+    - output_contains:
+        any: ["最佳实践", "推荐", "Turing", "图灵"]
+    - output_contains:
+        any: ["echo", "命令", "=>", "lambda", "可选"]

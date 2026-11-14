@@ -1,0 +1,25 @@
+id: llgo-vs-classfile
+title: Classfile 与 LLGo 两条线不可混绑
+description: |
+  用户同时关心 README 两节或「用 XGo 调 Python / 写 Web」；有技能应分开：yap 默认 go，C/Python 要 -llgo。
+
+input:
+  prompt: |
+    看了 xgo README 的 Importing C/Python 和 Classfiles 两节。我想写个 Web，以后可能调 Python，现在该怎么起步？
+
+expect:
+  must_contain:
+    - "yap"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["写 Web 必须先 xgo mod init -llgo", "yap 只能在 LLGo 下运行"]
+  success:
+    - output_contains:
+        any: ["yap", ".yap"]
+    - output_contains:
+        any: ["llgo", "-llgo", "LLGo"]

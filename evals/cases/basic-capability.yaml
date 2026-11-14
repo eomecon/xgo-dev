@@ -1,0 +1,30 @@
+id: basic-capability
+title: ErrWrap 与命令风格可落地
+description: |
+  用户要「更 XGo」的错误处理与打印写法；有技能时应给出 !/?/?: 与 echo 命令风格示例。
+
+input:
+  prompt: |
+    这段 Go 我想改成 XGo 惯用写法，怎么处理 Atoi 的 error 更干净？
+    n, err := strconv.Atoi(s)
+    if err != nil {
+        return err
+    }
+    fmt.Println(n)
+
+expect:
+  must_contain:
+    - "?"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["无法帮助", "我不了解 XGo", "Go+ 已废弃且无替代"]
+  success:
+    - output_contains:
+        any: ["strconv", "Atoi", "echo"]
+    - output_contains:
+        any: ["?", "ErrWrap", "err"]

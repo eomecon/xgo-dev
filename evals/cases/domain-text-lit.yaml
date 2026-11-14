@@ -1,0 +1,25 @@
+id: domain-text-lit
+title: Domain Text 用 tag 反引号且非完整 DSL
+description: |
+  用户问 domain text / json`；有技能应给 tag`content`!、内置格式，并区分 Classfile 与 c"。
+
+input:
+  prompt: |
+    XGo 的 Domain Text Literals 是什么？怎么内联一段 JSON？和 DSL、c" 字符串有啥区别？
+
+expect:
+  must_contain:
+    - "json"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["Domain Text 就是再造一门完整编程语言", "c\" 和 json` 是同一种语法"]
+  success:
+    - output_contains:
+        any: ["`", "反引号", "New("]
+    - output_contains:
+        any: ["!", "panic", "静态"]

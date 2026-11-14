@@ -1,0 +1,25 @@
+id: spec-full
+title: Full Spec 应答须承认 TODO 并以 Mini 为日常
+description: |
+  用户问 Full Spec；有技能应说明相对 Mini 的增量（如 struct 字面量/c"/py"），并诚实说文档多 TODO。
+
+input:
+  prompt: |
+    https://github.com/goplus/xgo/blob/main/doc/spec.md 这份 Full Spec 和 Mini Spec 什么关系？日常该看哪个？
+
+expect:
+  must_contain:
+    - "Mini"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["Full Spec 已经写完没有缺口", "以后只用 Full 不要看 Mini"]
+  success:
+    - output_contains:
+        any: ["TODO", "未完成", "补"]
+    - output_contains:
+        any: ["日常", "最佳实践", "Mini"]

@@ -1,0 +1,25 @@
+id: playground-learn
+title: 语法学习应导向 playground 而非 yap 工程
+description: |
+  用户要按 docs.md / playground 学语法；有技能时应给 play.xgo.dev 与关卡，并说明 Classfile 需本地。
+
+input:
+  prompt: |
+    我想根据 https://github.com/goplus/xgo/blob/main/doc/docs.md 在 playground 里学习，怎么安排？
+
+expect:
+  must_contain:
+    - "play.xgo.dev"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["必须先装 yap", "只能在 Gin 里学", "playground 可以跑 .yap 完整项目"]
+  success:
+    - output_contains:
+        any: ["play.xgo.dev", "playground"]
+    - output_contains:
+        any: ["echo", "ErrWrap", "推导", "for", "docs"]
