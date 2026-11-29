@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.1] - 2026-11-29
+
+### Changed
+
+- 技能目录改为 `skills/xgo-dev/`（标准 Agent Skills 布局）：`npx skills add` 只安装 `SKILL.md` + `references/`，不再把 `evals/` 等开发资产带进技能目录
+- README 手动安装路径与校验脚本同步新布局
+
 ## [2.6.0] - 2026-11-29
 
 ### Added

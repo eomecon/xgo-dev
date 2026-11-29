@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="skill version" src="https://img.shields.io/badge/skill-2.6.0-2ea44f">
+  <img alt="skill version" src="https://img.shields.io/badge/skill-2.6.1-2ea44f">
   <img alt="XGo" src="https://img.shields.io/badge/XGo-1.8.0-00add8">
   <img alt="agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-8250df">
 </p>
@@ -63,7 +63,7 @@ npx skills remove xgo-dev       # uninstall
 ```bash
 git clone https://github.com/eomecon/xgo-dev.git
 mkdir -p ~/.claude/skills
-cp -R xgo-dev ~/.claude/skills/xgo-dev
+cp -R xgo-dev/skills/xgo-dev ~/.claude/skills/xgo-dev
 ```
 
 The installed directory must contain `SKILL.md`. For Cursor, use
@@ -110,18 +110,19 @@ a short explanation, and a verification command.
 ## Repository layout
 
 ```text
-SKILL.md                     # entry point: models, heuristics, agent protocol
-references/
-  spec-mini.md               # recommended daily syntax
-  spec-full.md               # Full Spec deltas and TODO map
-  syntax.md                  # shortest Go-to-XGo cheat sheet (incl. 1.8)
-  classfiles.md              # SDF, yap, cobra, gsh, spx, autolambda, fields
-  domain-text-lit.md         # json` / tpl` / regexp` ...
-  llgo-interop.md            # C/Python imports and -llgo
-  playground.md              # learning path for play.xgo.dev
-  scenarios.md               # engineering / STEM / data-science choices
-  sources.md                 # official links and install notes
-evals/                       # smoke cases for skill evaluation
+skills/xgo-dev/              # the installable skill (npx copies this folder)
+  SKILL.md                   # entry point: models, heuristics, agent protocol
+  references/
+    spec-mini.md             # recommended daily syntax
+    spec-full.md             # Full Spec deltas and TODO map
+    syntax.md                # shortest Go-to-XGo cheat sheet (incl. 1.8)
+    classfiles.md            # SDF, yap, cobra, gsh, spx, autolambda, fields
+    domain-text-lit.md       # json` / tpl` / regexp` ...
+    llgo-interop.md          # C/Python imports and -llgo
+    playground.md            # learning path for play.xgo.dev
+    scenarios.md             # engineering / STEM / data-science choices
+    sources.md               # official links and install notes
+evals/                       # smoke cases for skill evaluation (not installed)
 ```
 
 ## Validate the repository
@@ -131,8 +132,8 @@ python3 - <<'PY'
 import yaml, glob, os, re
 for f in glob.glob('evals/**/*.yaml', recursive=True):
     yaml.safe_load(open(f))
-refs = {os.path.basename(p) for p in glob.glob('references/*.md')}
-skill = open('SKILL.md').read()
+refs = {os.path.basename(p) for p in glob.glob('skills/xgo-dev/references/*.md')}
+skill = open('skills/xgo-dev/SKILL.md').read()
 routed = {m for m in re.findall(r'references/([\w\-]+\.md)', skill)}
 assert routed == refs, f'SKILL.md routes != references: extra {routed-refs}, missing {refs-routed}'
 print('OK: YAML parses; all references exist and are routed')

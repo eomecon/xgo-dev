@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="技能版本" src="https://img.shields.io/badge/skill-2.6.0-2ea44f">
+  <img alt="技能版本" src="https://img.shields.io/badge/skill-2.6.1-2ea44f">
   <img alt="XGo" src="https://img.shields.io/badge/XGo-1.8.0-00add8">
   <img alt="agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-8250df">
 </p>
@@ -59,7 +59,7 @@ npx skills remove xgo-dev       # 卸载
 ```bash
 git clone https://github.com/eomecon/xgo-dev.git
 mkdir -p ~/.claude/skills
-cp -R xgo-dev ~/.claude/skills/xgo-dev
+cp -R xgo-dev/skills/xgo-dev ~/.claude/skills/xgo-dev
 ```
 
 安装目录内须包含 `SKILL.md`。Cursor 使用 `~/.cursor/skills/xgo-dev`
@@ -103,18 +103,19 @@ cp -R xgo-dev ~/.claude/skills/xgo-dev
 ## 仓库结构
 
 ```text
-SKILL.md                     # 入口：模型、启发式、Agent 协议
-references/
-  spec-mini.md               # 日常推荐语法
-  spec-full.md               # Full Spec 增量与 TODO 地图
-  syntax.md                  # 最短 Go→XGo 对照（含 1.8）
-  classfiles.md              # SDF、yap、cobra、gsh、spx、autolambda、字段
-  domain-text-lit.md         # json` / tpl` / regexp` ...
-  llgo-interop.md            # C/Python 导入与 -llgo
-  playground.md              # play.xgo.dev 学习路径
-  scenarios.md               # 工程 / STEM / 数据科学选型
-  sources.md                 # 官方链接与安装说明
-evals/                       # 技能评测冒烟用例
+skills/xgo-dev/              # 可安装的技能目录（npx 只复制此目录）
+  SKILL.md                   # 入口：模型、启发式、Agent 协议
+  references/
+    spec-mini.md             # 日常推荐语法
+    spec-full.md             # Full Spec 增量与 TODO 地图
+    syntax.md                # 最短 Go→XGo 对照（含 1.8）
+    classfiles.md            # SDF、yap、cobra、gsh、spx、autolambda、字段
+    domain-text-lit.md       # json` / tpl` / regexp` ...
+    llgo-interop.md          # C/Python 导入与 -llgo
+    playground.md            # play.xgo.dev 学习路径
+    scenarios.md             # 工程 / STEM / 数据科学选型
+    sources.md               # 官方链接与安装说明
+evals/                       # 技能评测冒烟用例（不会安装）
 ```
 
 ## 校验仓库
@@ -124,8 +125,8 @@ python3 - <<'PY'
 import yaml, glob, os, re
 for f in glob.glob('evals/**/*.yaml', recursive=True):
     yaml.safe_load(open(f))
-refs = {os.path.basename(p) for p in glob.glob('references/*.md')}
-skill = open('SKILL.md').read()
+refs = {os.path.basename(p) for p in glob.glob('skills/xgo-dev/references/*.md')}
+skill = open('skills/xgo-dev/SKILL.md').read()
 routed = {m for m in re.findall(r'references/([\w\-]+\.md)', skill)}
 assert routed == refs, f'SKILL.md 路由与 references 不一致: 多 {routed-refs} 缺 {refs-routed}'
 print('通过：YAML 可解析，references 齐全且已全部路由')

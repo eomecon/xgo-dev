@@ -1,7 +1,7 @@
 ---
 name: xgo-dev
 category: software-development
-version: "2.6.0"
+version: "2.6.1"
 description: |
   XGo（原 Go+ / gop）主题技能：Mini Spec、Classfile、Domain Text Literals（json`/`tpl`/`regexp`）、
   LLGo 导入 C/Python、XGo 1.8 新语法（for..in、autoclosure、autolambda）。触发：原生 XGo 写
