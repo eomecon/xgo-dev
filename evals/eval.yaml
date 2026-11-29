@@ -21,6 +21,10 @@ cases:
     - evals/cases/spec-full.yaml
     - evals/cases/llgo-vs-classfile.yaml
     - evals/cases/domain-text-lit.yaml
+    - evals/cases/for-in.yaml
+    - evals/cases/autoclosure.yaml
+    - evals/cases/autolambda.yaml
+    - evals/cases/classfile-fields.yaml
   defaults:
     timeout_seconds: 180
     max_turns: 8

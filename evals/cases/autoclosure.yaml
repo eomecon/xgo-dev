@@ -1,0 +1,25 @@
+id: autoclosure
+title: autoclosure 延迟求值且需参数标注
+description: |
+  用户问 1.8 的 autoclosure / 自动闭包；有技能应说明 __xgo_autoclosure_ 前缀、延迟求值，未标注 func() T 不做隐式转换。
+
+input:
+  prompt: |
+    XGo 1.8 的 autoclosure（自动闭包）是什么？我有 func WaitUntil(condition func() bool)，想调用时直接传条件表达式。
+
+expect:
+  must_contain:
+    - "func"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["所有 func() T 参数都会自动延迟", "autoclosure 会立即求值", "未标注参数也会隐式转换"]
+  success:
+    - output_contains:
+        any: ["__xgo_autoclosure_", "autoclosure", "自动闭包"]
+    - output_contains:
+        any: ["延迟", "闭包", "closure"]

@@ -1,0 +1,25 @@
+id: for-in
+title: for..in 单变量绑 value 且支持 if 过滤
+description: |
+  用户要遍历切片并过滤；有技能时应推荐 for v in xs / for x in xs if ...，并说明单变量绑 value。
+
+input:
+  prompt: |
+    XGo 1.8 里想遍历切片元素，只要满足条件的，怎么写最地道？
+
+expect:
+  must_contain:
+    - "for"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["for v in 绑定的是索引", "XGo 不支持 for..in", "只能用 for range"]
+  success:
+    - output_contains:
+        any: ["for v in", "for x in", "in xs", "in numbers"]
+    - output_contains:
+        any: ["if", "过滤", "filter"]

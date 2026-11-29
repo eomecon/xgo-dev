@@ -1,0 +1,25 @@
+id: autolambda
+title: autolambda 仅 classfile 经 gox.mod opt-in
+description: |
+  用户嫌 times 3, => { } 啰嗦；有技能应给 gox.mod autolambda 指令与 times 3 { } 写法，并说明只对 classfile 生效。
+
+input:
+  prompt: |
+    XGo 1.8 里 spx 每次都写 times 3, => { ... } 很啰嗦，能省掉 => 吗？
+
+expect:
+  must_contain:
+    - "autolambda"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["任何 .xgo 都能省略 =>", "autolambda 改变运行时语义", "autolambda 是全局语法"]
+  success:
+    - output_contains:
+        any: ["gox.mod", "autolambda"]
+    - output_contains:
+        any: ["times 3", "classfile", "=>"]

@@ -8,7 +8,12 @@
 | Playground（免安装试跑） | https://play.xgo.dev/ |
 | 教程 | https://tutorial.xgo.dev/ |
 | 语言仓库 | https://github.com/goplus/xgo |
+| 最新 release（对齐 v1.8.0） | https://github.com/goplus/xgo/releases/tag/v1.8.0 |
 | Quick Start | https://github.com/goplus/xgo/blob/main/doc/docs.md |
+| `for` 语句（1.8 正式） | https://github.com/goplus/xgo/blob/main/doc/for.md → `syntax.md` |
+| autoclosure 提案 | https://github.com/goplus/xgo/issues/2818 → `syntax.md` |
+| auto lambda 提案 | https://github.com/goplus/xgo/issues/2828 → `classfiles.md` |
+| class fields 提案 | https://github.com/goplus/xgo/issues/2514 → `classfiles.md` |
 | Mini Spec（日常最佳实践） | https://github.com/goplus/xgo/blob/main/doc/spec-mini.md → 摘要 `references/spec-mini.md` |
 | Full Spec（完备面；多 TODO） | https://github.com/goplus/xgo/blob/main/doc/spec.md → 摘要 `references/spec-full.md` |
 | yap 等 Web Classfile | https://github.com/goplus/yap |
@@ -26,6 +31,8 @@
 - 源码：clone `goplus/xgo` 后跑 `./all.bash`
 
 CLI 主命令现为 **`xgo`**；旧文可能写 `gop`。
+
+版本提示（2026-11-29）：当前对齐 v1.8.0（2026-11-20 发布）；**v1.7.6 已被 retract**，升级直接到 1.8.0。macOS 可 `brew upgrade xgo`。
 
 ## 验证习惯
 

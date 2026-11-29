@@ -32,6 +32,47 @@ Abstract domain knowledge for it.
 
 CLI：`xgo get <模块>@latest`（旧文档 `gop` 同义）。
 
+## Class fields（1.8 收紧）
+
+classfile 顶层的 `var` 会被编译成 class 的 struct 字段：
+
+```xgo
+var (
+	name1 V1      // class field
+)
+
+var (
+	.name2 V2     // static variable（全局）
+)
+```
+
+1.8 起的硬规则：
+
+- **字段声明必须在函数之前**；否则编译错误。
+- **普通 `var` 块只能有一个**；多个普通块不再被拆成“第一个是字段、其余是包级变量”，而是报错。
+- 需要全局变量用 static 成员：`var ( .name2 V2 )`。
+- 来源：release v1.8.0 + 提案 #2514；以 `doc/classfile.md` 与实测为准。
+
+## autolambda（1.8，classfile 语法糖）
+
+classfile 可在 `gox.mod` 中按命令 opt-in，省掉尾随 lambda 的 `=>`：
+
+```
+autolambda times(1), forEver(0), onKey(1)
+```
+
+```xgo
+times 3 { … }          // 等价于 times 3, => { … }
+forEver { … }          // 等价于 forEver => { … }
+onKey KeySpace { … }   // 等价于 onKey KeySpace, => { … }
+```
+
+- 每条 `name(n)` 的 `n` 是**尾随 lambda 之前的非 lambda 参数个数**；实参个数必须完全匹配，否则按普通调用解析并报类型/参数错误。
+- 指令须写在 project 定义之后；显式 `=>` 始终仍可用。
+- **纯 parser 语法糖**：编译、类型检查、闭包捕获都不变；AST 仅多 `AutoLambda` 标记。
+- 只对声明了 `autolambda` 的 classfile 命令生效；普通 `.xgo` 不受影响，不能全局开启。
+- 来源：release v1.8.0 + 提案 #2828 + `goplus/mod` v0.22.1 实现；官方 `doc/classfile.md` 尚未写入，标「已核实于实现」。
+
 ## yap（HTTP）— Web 最佳路径
 
 文件名即路由：`get.yap` → `GET /`；`get_p_#id.yap` → `GET /p/:id`。
@@ -109,6 +150,8 @@ class -prefix=Cmd_ *_cmd.gox Command
 ## spx（STEM / 游戏）
 
 `.spx`；事件如 `onStart` / `onMsg` + `broadcast` 做多角色对话。细节：[goplus/spx](https://github.com/goplus/spx)。
+
+1.8 起若 spx 的 `gox.mod` 声明了 `autolambda`，可写 `onStart { … }`、`times 5 { … }` 省掉 `=>`；显式写法仍有效（见上节）。
 
 ## 选用
 

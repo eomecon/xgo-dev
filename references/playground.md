@@ -62,6 +62,8 @@ for n in [1, 2, 3, 4, 5] if n%2 == 1 {
 }
 ```
 
+1.8 起 `for..in` 有正式规范（`doc/for.md`）：单变量绑 **value**，`for..range` 才绑 index/key。play 版本较旧时若报错，标「待核对」。
+
 ### 4 ErrWrap
 
 ```xgo

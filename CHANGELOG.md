@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.6.0] - 2026-11-29
+
+### Added
+
+- 对齐 XGo v1.8.0（2026-11-20）：`for..in` 正式规范（单变量绑 value、`if` 过滤、`XGo_Enum`、range 表达式）、autoclosure、autolambda、classfile 字段规则
+- `syntax.md`：新增 `for..in` 与 `for..range` 对照、autoclosure 用法与 1.8 行为变化
+- `classfiles.md`：新增 autolambda（`gox.mod` 按命令 opt-in）与 class fields（单 var 块、字段须在函数前）
+- evals：`for-in`、`autoclosure`、`autolambda`、`classfile-fields`
+- 发布支持：英文默认 `README.md` + 中文 `README.zh-CN.md`（顶部切换）；兼容 `npx skills add eomecon/xgo-dev`
+
+### Changed
+
+- `spec-mini.md` / `spec-full.md` / `playground.md` / `sources.md` 更新 1.8 路由、来源与诚实边界
+- `SKILL.md` 升 2.6.0：新增「1.8 新语法是表面层」模型、遍历/autoclosure/autolambda 路由与反模式
+
+### Notes
+
+- autoclosure / autolambda 的官方 prose 文档尚未写入 `doc/`；内容依据 release notes、提案与 v1.8.0 实现核实，答用户时标「已核实于实现，文档待补」
+
 ## [2.5.1] - 2026-11-14
 
 ### Fixed

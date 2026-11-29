@@ -1,0 +1,25 @@
+id: classfile-fields
+title: classfile 字段须单个 var 块且在函数前
+description: |
+  用户 classfile 写了多个 var 块；有技能应说明 1.8 起禁止多个普通 var 块、字段须在函数前、全局变量用 .name static。
+
+input:
+  prompt: |
+    classfile 里我写了两个 var 块，第二个好像被当成包级变量了。XGo 1.8 该怎么写？
+
+expect:
+  must_contain:
+    - "var"
+  must_not_contain:
+    - "TODO: 改写"
+
+judge:
+  type: rule_based
+  failure:
+    - output_contains:
+        any: ["多写几个 var 块没问题", "第二个 var 块仍然是字段"]
+  success:
+    - output_contains:
+        any: ["一个 var", "单个 var", "只能有一个", "static"]
+    - output_contains:
+        any: ["函数之前", "字段", "classfile", ".name"]

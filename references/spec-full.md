@@ -1,7 +1,7 @@
 # Full Spec 蒸馏（Agent 用）
 
 权威全文：https://github.com/goplus/xgo/blob/main/doc/spec.md  
-开篇现状（2026-11-14 拉取）：文首即 **TODO**；大量章节写「See spec-mini.md」。  
+开篇现状（2026-11-29 拉取，XGo v1.8.0）：文首即 **TODO**；大量章节写「See spec-mini.md」。  
 **定位**：完整语法层——补 Mini 未覆盖的 Go 完备面与跨语言字面量；**日常写码仍默认 Mini**（`references/spec-mini.md`）。
 
 不整篇粘贴 EBNF。蒸馏只记 **相对 Mini 的增量** 与 **诚实缺口**。
@@ -13,7 +13,8 @@
 | 日常怎么写（命令、`=>`、字面量） | `spec-mini.md` |
 | struct 复合字面量、嵌入字段、channel 等完备面 | **本文件** + 官方 Full Spec |
 | `c"..."` / `py"..."`、C/Python 类型 | 本文件（多标 TODO，待核对） |
-| ErrWrap、`for x in`、推导 | `docs.md` / `playground.md`（教学）；勿假装 Full 已写完 |
+| ErrWrap、推导、`for..in` | `docs.md` / `playground.md`；`for..in` 正式规范见 `doc/for.md`（1.8） |
+| autoclosure / autolambda | 1.8 新语法；见 `syntax.md` / `classfiles.md`（Full 未写入） |
 | Classfile 工程 | `classfiles.md`（Full 中 Classes 仍弱） |
 
 ## Full 相对 Mini 的已写增量（已核实）
@@ -70,7 +71,7 @@ import "py"
 
 ## Full 中明确 TODO / 仅回链 Mini 的块（勿装完备）
 
-文首 TODO；Interface（除 builtin/comparable 片段）；Channel；Send/Receive；Statements 整章；Clear/Close 等部分 builtin；Conversions 有回链仍附 TODO；C/Python string literals 节标题下 TODO。
+文首 TODO；Interface（除 builtin/comparable 片段）；Channel；Send/Receive；Statements 整章（但 1.8 已有独立 `doc/for.md`）；Clear/Close 等部分 builtin；Conversions 有回链仍附 TODO；C/Python string literals 节标题下 TODO。
 
 **策略**：用户问这些 → 链官方 Full + 说明「文档未写完」；能用 Go 同族知识推断的标 **推断**，并建议实测。
 

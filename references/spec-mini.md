@@ -4,7 +4,7 @@
 定位（官方开篇）：**推荐最佳实践语法集**——简单、图灵完备，可优雅实现业务需求。  
 日常写码默认遵守本文件；缺口或 EBNF 细节回全文；**Full Spec**（`doc/spec.md`）补完整语法；教学示例见 `docs.md` / playground。
 
-蒸馏参考日：2026-11-14。不复制整份 EBNF。
+蒸馏参考日：2026-11-29（对齐 XGo v1.8.0）。不复制整份 EBNF。
 
 ## 与其它文档分工
 
@@ -12,10 +12,32 @@
 |------|------|
 | **spec-mini** | 日常「该怎么写」的规范真源（本摘要） |
 | **spec.md** | 完整语法 / mini 未覆盖处 → 摘要 `references/spec-full.md` |
-| **docs.md** + playground | 可跑教程；含 ErrWrap、`for x in`、推导等教学习惯 |
-| Classfile | 不在 Mini 正文展开（Classes 节标 TODO） |
+| **doc/for.md**（1.8 新增） | `for` 语句正式规范：`for..in`、`if` 过滤、`XGo_Enum` |
+| **docs.md** + playground | 可跑教程；含 ErrWrap、推导等教学习惯 |
+| Classfile | 不在 Mini 正文展开（Classes 节标 TODO）；见 `classfiles.md` |
 
-**诚实边界**：Mini 中若干节仍为 **TODO**（如 range 细节、slice/map 字面量节标题、Classes/classfile、部分 builtin）。此时以 docs 示例 + Full Spec 为准，并标「待核对」。
+**诚实边界**：Mini 中若干节仍为 **TODO**（如 range 细节、slice/map 字面量节标题、Classes/classfile、部分 builtin）。`for..in` 在 1.8 已有独立正式文档 `doc/for.md`，但 Mini 正文未必同步；此时以 docs 示例 + `doc/for.md` + Full Spec 为准，并标「待核对」。
+
+## XGo 1.8 增量（Mini 之外但已正式化）
+
+### `for..in`
+
+```xgo
+for v in xs { … }             // 单变量绑 value
+for k, v in m { … }           // key/index, value
+for x in xs if x > 0 { … }    // 可选 if 过滤
+for i in :10:2 { … }          // start:end:step
+```
+
+`for..range` 保持 Go 语义；单变量在 `for..in` 绑 **value**，在 `for..range` 绑 **index/key**。详见 `syntax.md` 与 `doc/for.md`。
+
+### autoclosure
+
+`__xgo_autoclosure_` 前缀标注的 `func() T` 参数：调用侧传 `T` 表达式，延迟求值；未标注参数不再隐式转换。详见 `syntax.md`。
+
+### autolambda
+
+仅 classfile：`gox.mod` 的 `autolambda name(n)` 允许 `times 3 { … }` 省略 `=>`。详见 `classfiles.md`。
 
 ## 词法与注释（Mini 明确）
 
@@ -85,16 +107,18 @@ Mini 含 **rational literals**、预声明 `bigint` / `bigrat`——数据向场
 ## 语句骨架（与 Go 同族）
 
 - `if`：条件无强制 `()`，块要 `{}`  
-- `for`：条件 / 三句式 / range（**range 节 TODO**）  
+- `for`：条件 / 三句式 / `for..range` / `for..in`（1.8 正式）；单变量 `in` 绑 value  
 - `switch` / `defer` / `go` 等：按 Mini 对应节；与 Go 心智接近处不重复抄
 
 ## Agent 执行规则
 
 1. 用户问「Mini Spec / 最佳实践语法」→ 以本文件回答，并链官方 URL  
 2. 写日常 `.xgo` → 优先命令风格、`=>`、`[…]`/`{…}`、可选/`kwargs`  
-3. Mini 标 TODO 或未出现的 **ErrWrap / `for x in` / 列表推导** → 引用 `docs.md`/`playground.md`/`syntax.md`，勿谎称「已写在 Mini 每一节」  
-4. Classfile → `classfiles.md`，不假装 Mini 已规范完 Classes  
-5. 与用户 Go 代码混编 → `.go` 保持合法 Go；XGo 扩展放 `.xgo`
+3. 遍历优先 `for..in`；需要 index/key 或赋值用 `for..range`（见 `doc/for.md` / `syntax.md`）  
+4. Mini 标 TODO 或未出现的 **ErrWrap / 推导** → 引用 `docs.md`/`playground.md`/`syntax.md`，勿谎称「已写在 Mini 每一节」  
+5. Classfile → `classfiles.md`，不假装 Mini 已规范完 Classes  
+6. autoclosure / autolambda 属 1.8 新语法 → 分别见 `syntax.md` / `classfiles.md`，勿写成 Mini 正文  
+7. 与用户 Go 代码混编 → `.go` 保持合法 Go；XGo 扩展放 `.xgo`
 
 ## 自检
 

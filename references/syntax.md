@@ -37,7 +37,36 @@ for i := 0; i < 10; i++ {
 }
 ```
 
-`for … range` / `for x in`：前者 Mini range 节 TODO；`in`/过滤等多见于 docs——写答时标来源。
+### `for..in`（XGo 1.8 正式规范）
+
+```xgo
+for v in xs { … }             // 单变量绑 value（不是 index）
+for k, v in m { … }           // 绑 key/index, value
+for x in xs if x > 0 { … }    // 可选 if 过滤
+for i in :10:2 { … }          // range 表达式 start:end:step
+for v in obj { … }            // obj 有 XGo_Enum() F
+```
+
+- **单变量永远绑 value**；这是与 Go `for..range` 的核心区别（range 单变量绑 index/key）。
+- 可迭代：`int`、array/slice、string（rune）、map、chan、range 表达式、迭代函数、带 `XGo_Enum() F` 的类型。
+- `for k, v in` 用于只产出一个分量的类型（`int`/`chan`/range 表达式/`func(yield func(V) bool)`）是编译错误。
+- `for..in` 只声明新变量，无赋值形式；`for..range` 仍按 Go 语义，二者并存。
+- 官方：https://github.com/goplus/xgo/blob/main/doc/for.md
+
+## autoclosure（1.8）
+
+声明侧给零参、单返回值的 `func() T` 参数加 `__xgo_autoclosure_` 前缀；调用侧直接传 `T` 表达式，编译器包成闭包并**延迟求值**：
+
+```xgo
+func WaitUntil(__xgo_autoclosure_condition func() bool) { … }
+
+waitUntil v.IsMature()        // 传 bool 表达式；等价于 WaitUntil(func() bool { return v.IsMature() })
+```
+
+- 限制：无参、非变参、恰好一个返回值；`func()` / `func(int) bool` / `func() (T, error)` 不支持。
+- **1.8 行为变化**：未标注的 `func() T` 参数不再做隐式“表达式→闭包”转换。`waitUntil predicate`（方法值）会报错，需写 `predicate()` 或显式 `=> predicate()`。
+- 求值次数不保证（0/1/多次），由 API 契约决定。
+- 来源：release v1.8.0 + 提案 #2818 + 实现；官方 prose 文档尚未写入，标「已核实于实现」。
 
 ## 函数、可选、lambda
 
@@ -57,3 +86,5 @@ y := sort.Slice(a, (i, j) => a[i] < a[j])   // lambda 作回调；括号调用�
 
 - [ ] 默认不违反 Mini 推荐集（命令风格、`=>`、字面量）  
 - [ ] Mini TODO 处不装确定；链 Full Spec 或 docs  
+- [ ] `for..in` 未说成绑 index；autoclosure 只用于带 `__xgo_autoclosure_` 前缀的参数  
+- [ ] autolambda 只在 classfile 的 `gox.mod` opt-in 下成立（见 `classfiles.md`）
