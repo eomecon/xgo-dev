@@ -1,40 +1,40 @@
-# XGo Classfile 框架
+# XGo Classfile frameworks
 
-权威：[README § XGo Classfiles](https://github.com/goplus/xgo/blob/main/README.md#xgo-classfiles) · [doc/classfile.md](https://github.com/goplus/xgo/blob/main/doc/classfile.md)
+Authoritative: [README § XGo Classfiles](https://github.com/goplus/xgo/blob/main/README.md#xgo-classfiles) · [doc/classfile.md](https://github.com/goplus/xgo/blob/main/doc/classfile.md)
 
-## 理念（SDF）
+## Philosophy (SDF)
 
 ```text
 Don't define a language for specific domain.
 Abstract domain knowledge for it.
 ```
 
-不做 DSL；用 **classfile + class framework** 抽象领域知识（对 XGo ≈ `interface` 对 Go）。  
-与 **LLGo/C·Python 互通** 正交：见 `llgo-interop.md`。日常 Classfile **默认 go 后端即可**。
+Do not build a DSL; use a **classfile + class framework** to abstract domain knowledge (to XGo roughly what `interface` is to Go).
+Orthogonal to **LLGo / C·Python interop**: see `llgo-interop.md`. Everyday Classfiles work fine with the **default go backend**.
 
-## 机制（摘要）
+## Mechanics (summary)
 
-- **project class**：应用唯一根；**work class**：多个工作单元  
-- 框架自带 `gox.mod` 注册后缀 / 基类 / 可选 `ProtocolType`  
-- 编译器生成 struct、`Main`/`MainEntry`、接线；用户文件用顶层 var/func 表达 OOP  
-- 后缀须专用（`.yap` / `*_cmd.gox` 等），禁止独占裸 `*.gox`
+- **project class**: the single root of an application; **work class**: multiple work units
+- The framework ships a `gox.mod` registering suffixes / base classes / an optional `ProtocolType`
+- The compiler generates the struct, `Main`/`MainEntry`, and the wiring; user files express OOP with top-level var/func
+- Suffixes must be dedicated (`.yap` / `*_cmd.gox` etc.); a bare `*.gox` exclusive suffix is not allowed
 
-| 领域 | 框架 | 后缀 | 模块 |
+| Domain | Framework | Suffix | Module |
 |------|------|------|------|
 | Web | yap | `.yap` | `github.com/goplus/yap` |
-| Web 测 | yaptest | `_ytest.gox` | 同上 |
-| 数据库 | ydb | `_ydb.gox` | 同上（常标 TODO） |
-| CLI | cobra | `*_app.gox`、`*_cmd.gox` | `github.com/goplus/cobra` |
-| Shell | gsh | `.gsh` | 内置 / `github.com/qiniu/x/gsh` |
-| 游戏 | spx | `.spx` | `github.com/goplus/spx` |
-| AI | mcp / mcptest | `*_mcp.gox` 等 | `github.com/goplus/mcp` |
-| 单测 | test | `*_test.gox` | 内置 |
+| Web testing | yaptest | `_ytest.gox` | same as above |
+| Database | ydb | `_ydb.gox` | same as above (often marked TODO) |
+| CLI | cobra | `*_app.gox`, `*_cmd.gox` | `github.com/goplus/cobra` |
+| Shell | gsh | `.gsh` | built in / `github.com/qiniu/x/gsh` |
+| Games | spx | `.spx` | `github.com/goplus/spx` |
+| AI | mcp / mcptest | `*_mcp.gox` etc. | `github.com/goplus/mcp` |
+| Unit tests | test | `*_test.gox` | built in |
 
-CLI：`xgo get <模块>@latest`（旧文档 `gop` 同义）。
+CLI: `xgo get <module>@latest` (older docs write `gop`; same command).
 
-## Class fields（1.8 收紧）
+## Class fields (tightened in 1.8)
 
-classfile 顶层的 `var` 会被编译成 class 的 struct 字段：
+A top-level `var` in a classfile is compiled into a field of the class struct:
 
 ```xgo
 var (
@@ -42,40 +42,40 @@ var (
 )
 
 var (
-	.name2 V2     // static variable（全局）
+	.name2 V2     // static variable (global)
 )
 ```
 
-1.8 起的硬规则：
+Hard rules from 1.8 onward:
 
-- **字段声明必须在函数之前**；否则编译错误。
-- **普通 `var` 块只能有一个**；多个普通块不再被拆成“第一个是字段、其余是包级变量”，而是报错。
-- 需要全局变量用 static 成员：`var ( .name2 V2 )`。
-- 来源：release v1.8.0 + 提案 #2514；以 `doc/classfile.md` 与实测为准。
+- **Field declarations must precede functions**; otherwise it is a compile error.
+- **Only one ordinary `var` block is allowed**; multiple ordinary blocks are no longer split into "the first is a field, the rest are package-level variables" — it is an error.
+- For globals, use static members: `var ( .name2 V2 )`.
+- Source: release v1.8.0 + proposal #2514; defer to `doc/classfile.md` and actual testing.
 
-## autolambda（1.8，classfile 语法糖）
+## autolambda (1.8, Classfile sugar)
 
-classfile 可在 `gox.mod` 中按命令 opt-in，省掉尾随 lambda 的 `=>`：
+A classfile can opt in per command in `gox.mod` to drop the `=>` of a trailing lambda:
 
 ```
 autolambda times(1), forEver(0), onKey(1)
 ```
 
 ```xgo
-times 3 { … }          // 等价于 times 3, => { … }
-forEver { … }          // 等价于 forEver => { … }
-onKey KeySpace { … }   // 等价于 onKey KeySpace, => { … }
+times 3 { … }          // equivalent to times 3, => { … }
+forEver { … }          // equivalent to forEver => { … }
+onKey KeySpace { … }   // equivalent to onKey KeySpace, => { … }
 ```
 
-- 每条 `name(n)` 的 `n` 是**尾随 lambda 之前的非 lambda 参数个数**；实参个数必须完全匹配，否则按普通调用解析并报类型/参数错误。
-- 指令须写在 project 定义之后；显式 `=>` 始终仍可用。
-- **纯 parser 语法糖**：编译、类型检查、闭包捕获都不变；AST 仅多 `AutoLambda` 标记。
-- 只对声明了 `autolambda` 的 classfile 命令生效；普通 `.xgo` 不受影响，不能全局开启。
-- 来源：release v1.8.0 + 提案 #2828 + `goplus/mod` v0.22.1 实现；官方 `doc/classfile.md` 尚未写入，标「已核实于实现」。
+- In each `name(n)`, `n` is the **number of non-lambda arguments before the trailing lambda**; the argument count must match exactly, otherwise the call is parsed as an ordinary call and fails with a type/argument error.
+- The directive must come after the project definition; explicit `=>` always still works.
+- **Pure parser sugar**: compilation, type checking, and closure capture are unchanged; the AST merely carries an `AutoLambda` marker.
+- It applies only to Classfile commands that declare `autolambda`; ordinary `.xgo` is unaffected, and it cannot be enabled globally.
+- Source: release v1.8.0 + proposal #2828 + the `goplus/mod` v0.22.1 implementation; not yet written into the official `doc/classfile.md`, so label it "verified against the implementation".
 
-## yap（HTTP）— Web 最佳路径
+## yap (HTTP) — the best web path
 
-文件名即路由：`get.yap` → `GET /`；`get_p_#id.yap` → `GET /p/:id`。
+The filename is the route: `get.yap` → `GET /`; `get_p_#id.yap` → `GET /p/:id`.
 
 ```xgo
 // get.yap
@@ -89,7 +89,7 @@ json {
 }
 ```
 
-页面优先模板：
+Prefer templates for pages:
 
 ```xgo
 yap "article", {
@@ -97,7 +97,7 @@ yap "article", {
 }
 ```
 
-对应 `yap/article_yap.html`（`{{.id}}`）。
+This maps to `yap/article_yap.html` (`{{.id}}`).
 
 ```xgo
 // main.yap
@@ -113,57 +113,56 @@ xgo mod tidy
 xgo run .
 ```
 
-建议结构：`main.yap` + 若干 handler `.yap` + `yap/*_yap.html` + `*_ytest.gox`；复杂逻辑同包 `.xgo`/`.go`。
+Suggested layout: `main.yap` + a few handler `.yap` files + `yap/*_yap.html` + `*_ytest.gox`; complex logic in same-package `.xgo`/`.go`.
 
 ## yaptest
 
-`mock` 或 `testServer` + `get` / `ret` / `json`。YAP v2 应用类型名多为 `AppV2`（以文档为准）。
+`mock` or `testServer` plus `get` / `ret` / `json`. In YAP v2 the app type is usually named `AppV2` (defer to the docs).
 
-## cobra（CLI）
+## cobra (CLI)
 
 ```sh
 xgo mod init hellocli
 xgo get github.com/goplus/cobra@latest
 ```
 
-文件名即子命令，分两类（官方 `doc/classfile.md`）：
+The filename is the subcommand, in two kinds (official `doc/classfile.md`):
 
-- `*_app.gox`：项目类（project class），嵌入 `xcmd.App`
-- `*_cmd.gox`：工作类（work class），每个文件一个子命令，嵌入 `xcmd.Command`
+- `*_app.gox`: the project class, embedding `xcmd.App`
+- `*_cmd.gox`: a work class, one subcommand per file, embedding `xcmd.Command`
 
-`gox.mod` 注册（`-prefix=Cmd_` 为生成类型加前缀，避免与常见标识符冲突）：
+`gox.mod` registration (`-prefix=Cmd_` prefixes generated types to avoid clashing with common identifiers):
 
 ```
 project *_app.gox App github.com/goplus/cobra/xcmd
 class -prefix=Cmd_ *_cmd.gox Command
 ```
 
-布局：`myapp_app.gox`（入口）+ `run_cmd.gox` / `build_cmd.gox`（子命令）→ `myapp run`、`myapp build`。  
-`xgo mod tidy && xgo install .`
+Layout: `myapp_app.gox` (entry) + `run_cmd.gox` / `build_cmd.gox` (subcommands) → `myapp run`, `myapp build`.
+Then `xgo mod tidy && xgo install .`
 
-**待核对**：子命令体内的指令（如 `short`、字段 `flag:` tag、`run args =>`）未见于官方 classfile.md 正文；给具体片段前先对照 `goplus/cobra` 仓库示例，勿照搬旧 `gop` 写法。
+**Needs verification**: subcommand-body directives (such as `short`, the `flag:` field tag, `run args =>`) do not appear in the official classfile.md body; before giving a concrete snippet, check the `goplus/cobra` repository examples and do not copy old `gop` idioms.
 
 ## gsh
 
-无需完整工程时：`example.gsh` 内写 shell 向语句，`xgo run ./example.gsh`。
+When you do not need a full project: write shell-like statements in `example.gsh` and run `xgo run ./example.gsh`.
 
-## spx（STEM / 游戏）
+## spx (STEM / games)
 
-`.spx`；事件如 `onStart` / `onMsg` + `broadcast` 做多角色对话。细节：[goplus/spx](https://github.com/goplus/spx)。
+`.spx`; events such as `onStart` / `onMsg` plus `broadcast` drive multi-character dialogue. Details: [goplus/spx](https://github.com/goplus/spx).
 
-1.8 起若 spx 的 `gox.mod` 声明了 `autolambda`，可写 `onStart { … }`、`times 5 { … }` 省掉 `=>`；显式写法仍有效（见上节）。
+Since 1.8, if spx's `gox.mod` declares `autolambda`, you can write `onStart { … }` and `times 5 { … }` without `=>`; the explicit form still works (see the section above).
 
-## 选用
+## Choosing
 
-1. 用户点名 → 该 Classfile  
-2. HTTP 未点名 → **yap**（默认 **不必** `-llgo`）  
-3. 子命令 CLI → **cobra**；脚本感 → **gsh**；入门游戏 → **spx**  
-4. 要调 C/Python 库 → 转 `llgo-interop.md`，与 Classfile 可同仓但模块初始化不同  
-5. Go Web 框架存量 → 兼容路径，并说明非 Classfile 最佳路径  
-6. ydb → 标风险，可 Go 侧访问数据  
+1. The user names one → that Classfile
+2. HTTP without a named framework → **yap** (**no** `-llgo` needed by default)
+3. Subcommand CLI → **cobra**; script-like → **gsh**; intro games → **spx**
+4. Calling C/Python libraries → switch to `llgo-interop.md`; it can live in the same repo as a Classfile but module initialization differs
+5. Existing Go web frameworks → a compatibility path; state that it is not the Classfile best path
+6. ydb → flag the risk; data can be accessed from the Go side
 
-## 学习顺序（README 两节合读）
+## Learning order (read the two README sections together)
 
-1. Classfile：本地 `yap` 最小服务  
-2. 需要再 LLGo：`xgo mod init -llgo` + chello/pyhello  
-
+1. Classfile: a minimal local `yap` service
+2. LLGo only when needed: `xgo mod init -llgo` + chello/pyhello

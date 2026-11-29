@@ -1,30 +1,30 @@
-# 导入 C/C++ 与 Python（LLGo 互通）
+# Importing C/C++ and Python (LLGo interop)
 
-权威：[goplus/xgo README § Importing C/C++ and Python libraries](https://github.com/goplus/xgo/blob/main/README.md#importing-cc-and-python-libraries)  
-深读：[llgo](https://github.com/goplus/llgo) · 字面量规范增量见 `spec-full.md`（多 TODO）
+Authoritative: [goplus/xgo README § Importing C/C++ and Python libraries](https://github.com/goplus/xgo/blob/main/README.md#importing-cc-and-python-libraries)
+Deep dive: [llgo](https://github.com/goplus/llgo) · literal-spec deltas in `spec-full.md` (largely TODO)
 
-蒸馏参考日：2026-11-14。
+Distilled on 2026-11-29.
 
-## 与 Classfile 分工（硬边界）
+## Division of labor with Classfiles (hard boundary)
 
-| 能力 | 路径 | 编译后端 |
+| Capability | Path | Compiler backend |
 |------|------|----------|
-| Web/CLI/游戏等领域应用 | Classfile（`classfiles.md`） | **默认 `go` 即可** |
-| 调 C/C++、Python 库 | 本文件 | **必须 LLGo**（`xgo mod init -llgo`） |
+| Domain applications: web/CLI/games | Classfile (`classfiles.md`) | **the default `go` is enough** |
+| Calling C/C++ or Python libraries | this file | **LLGo required** (`xgo mod init -llgo`) |
 
-先 Classfile 写应用；需要 torch/raylib/sqlite 等再开 LLGo。两条线不要混成「写 yap 必须 -llgo」。
+Write the application as a Classfile first; switch on LLGo when you need torch/raylib/sqlite etc. Do not conflate the two paths into "writing yap requires -llgo".
 
-## 编译器选择（已核实）
+## Compiler choice (verified)
 
-| 后端 | 角色 |
+| Backend | Role |
 |------|------|
-| **go** | 当前 XGo **默认** |
-| **llgo** | XGo 团队；LLVM；接 C 生态（含 Python/JS）；**未来默认倾向** |
-| **tinygo** | 小资源场景 |
+| **go** | the current XGo **default** |
+| **llgo** | from the XGo team; LLVM; reaches the C ecosystem (including Python/JS); **the likely future default** |
+| **tinygo** | small-footprint scenarios |
 
-LLGo 叙事边界：游戏、AI/数据科学、WebAssembly、嵌入式等。
+LLGo's stated scope: games, AI/data science, WebAssembly, embedded, and similar.
 
-## 开模块
+## Creating a module
 
 ```sh
 xgo mod init -llgo YourModulePath
@@ -33,32 +33,32 @@ xgo mod tidy
 xgo run .
 ```
 
-生成的 `go.mod` 会含 `go 1.21 // llgo …` 与 `require github.com/goplus/lib …`（版本随本机变化）。
+The generated `go.mod` contains `go 1.21 // llgo …` and `require github.com/goplus/lib …` (versions vary by machine).
 
-## 最小示例
+## Minimal examples
 
 ```xgo
 import "c"
-c.printf c"Hello world\n"   // c"…" = 以 NUL 结尾的 C 字符串
+c.printf c"Hello world\n"   // c"…" = a NUL-terminated C string
 ```
 
 ```xgo
 import "py/std"
-std.print py"Hello world"   // py"…" = Python 字符串
+std.print py"Hello world"   // py"…" = a Python string
 ```
 
-仓库 demo：`demo/_llgo/chello`、`pyhello`；更多：`pytensor`（py/torch）、`tetris`（c/raylib）、`sqlitedemo`（c/sqlite）。
+Repository demos: `demo/_llgo/chello`, `pyhello`; more: `pytensor` (py/torch), `tetris` (c/raylib), `sqlitedemo` (c/sqlite).
 
-## Agent 规则
+## Agent rules
 
-1. 用户要 `import "c"` / `py/…` / `c"` / `py"` / torch/raylib → 本文件；强调 `-llgo`  
-2. 仅问字面量语法存不存在 → 可短答 + 链 `spec-full.md`，实跑仍要 LLGo  
-3. 默认模块（无 `-llgo`）不要假装能随意调 C/Python  
-4. playground 一般不练 LLGo 互通；指向本地 demo  
-5. 成熟度未在本技能环境实测 → 标待核对，引导 llgo 主页与官方 demo
+1. `import "c"` / `py/…` / `c"` / `py"` / torch / raylib → this file; emphasize `-llgo`
+2. If only asking whether the literal syntax exists → a short answer + link `spec-full.md` is fine, but running it still needs LLGo
+3. Do not pretend the default module (no `-llgo`) can call C/Python freely
+4. The playground generally does not exercise LLGo interop; point to the local demos
+5. Maturity is not verified in this skill's environment → mark it as needing verification and point to the llgo homepage and official demos
 
-## 自检
+## Self-check
 
-- [ ] 未要求「普通 yap 项目」必须 `-llgo`  
-- [ ] 示例含 `xgo mod init -llgo` 或明确前提  
-- [ ] Full Spec TODO 未当成完备 ABI 文档  
+- [ ] A "normal yap project" is never required to use `-llgo`
+- [ ] Examples include `xgo mod init -llgo` or state the prerequisite explicitly
+- [ ] Full Spec TODOs are not treated as a complete ABI document

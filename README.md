@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="skill version" src="https://img.shields.io/badge/skill-2.6.1-2ea44f">
+  <img alt="skill version" src="https://img.shields.io/badge/skill-2.7.0-2ea44f">
   <img alt="XGo" src="https://img.shields.io/badge/XGo-1.8.0-00add8">
   <img alt="agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-8250df">
 </p>

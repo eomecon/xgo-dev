@@ -1,28 +1,28 @@
-# Playground 学习路径
+# Playground learning path
 
-对照官方 Quick Start：[doc/docs.md](https://github.com/goplus/xgo/blob/main/doc/docs.md)。  
-入口：https://play.xgo.dev/  
-Hello 分享例：https://play.xgo.dev/?p=AAh_gQAKAZR  
-章节教程：https://tutorial.xgo.dev/
+Cross-check against the official Quick Start: [doc/docs.md](https://github.com/goplus/xgo/blob/main/doc/docs.md).
+Entry: https://play.xgo.dev/
+Hello share example: https://play.xgo.dev/?p=AAh_gQAKAZR
+Chapter tutorials: https://tutorial.xgo.dev/
 
-## 分工（硬边界）
+## Division of labor (hard boundary)
 
-| 适合 playground | 不适合（改本地 `xgo`） |
+| Good for the playground | Not suitable (switch to a local `xgo`) |
 |-----------------|------------------------|
-| 单文件语法、ErrWrap、推导、lambda | 多文件工程 `xgo run .` |
-| docs 顺序练习、分享链接 | **yap / cobra / gsh Classfile** |
-| 快速验证一段表达式 | 静态资源、模板目录、HTTP 服务 |
+| Single-file syntax, ErrWrap, comprehensions, lambdas | Multi-file projects with `xgo run .` |
+| Working through the docs in order, sharing links | **yap / cobra / gsh Classfiles** |
+| Quickly checking an expression | Static assets, template directories, HTTP servers |
 
-用户要「学语法 / 跟 docs 练」→ 给本文件路径 + 可粘贴片段。  
-用户要「写 Web/CLI」→ 转 `classfiles.md`，并说明离开 playground。
+If the user wants to "learn syntax / follow the docs" → give them this file's path plus a pasteable snippet.
+If the user wants to "write a web/CLI app" → route to `classfiles.md` and say they are leaving the playground.
 
-## 推荐顺序（对齐 docs 目录）
+## Recommended order (aligned with the docs table of contents)
 
-Hello → Variables → Slices/Maps → If/For → Error handling → Functions/Lambda → List comprehension →（余力）hybrid 概念。
+Hello → Variables → Slices/Maps → If/For → Error handling → Functions/Lambda → List comprehension → (if there is capacity) hybrid concepts.
 
-节奏：粘贴 → Run → 改一处再跑 → 对照 docs 小节。
+Rhythm: paste → Run → change one thing and run again → compare with the docs section.
 
-## 可粘贴关卡
+## Pasteable levels
 
 ### 0 Hello
 
@@ -30,7 +30,7 @@ Hello → Variables → Slices/Maps → If/For → Error handling → Functions/
 echo "Hello world"
 ```
 
-### 1 变量
+### 1 Variables
 
 ```xgo
 name := "Bob"
@@ -38,7 +38,7 @@ age := 20
 echo name, age
 ```
 
-### 2 列表 / map
+### 2 Lists / maps
 
 ```xgo
 nums := [1, 2, 3]
@@ -62,7 +62,7 @@ for n in [1, 2, 3, 4, 5] if n%2 == 1 {
 }
 ```
 
-1.8 起 `for..in` 有正式规范（`doc/for.md`）：单变量绑 **value**，`for..range` 才绑 index/key。play 版本较旧时若报错，标「待核对」。
+Since 1.8, `for..in` has a formal spec (`doc/for.md`): a single variable binds the **value**, while `for..range` binds the index/key. If an older play version reports an error, mark it "needs checking".
 
 ### 4 ErrWrap
 
@@ -75,19 +75,19 @@ n = strconv.Atoi("x")?:0
 echo n
 ```
 
-### 5 推导
+### 5 Comprehensions
 
 ```xgo
 echo [x*x for x in [1, 2, 3]]
 echo [x*x for x in [1, 3, 5, 7] if x > 3]
 ```
 
-某语法在 playground 报错时：以当前 play 版本为准，改用普通 `func` 保守写法；标「待核对」。
+If a construct errors in the playground: treat the current play version as authoritative, fall back to a conservative plain `func` form, and mark it "needs checking".
 
-## 自测（不看笔记）
+## Self-test (without notes)
 
-1. `[2,4,6,8]` 平方且只要 `>20`  
-2. 非法数字用 `?:` 得到 `0`  
-3. `for k, v in m` 打印 map  
+1. Square `[2,4,6,8]` and keep only values `>20`
+2. Turn an invalid number into `0` with `?:`
+3. Print a map with `for k, v in m`
 
-通过后若目标是 Web：本地 `yap`（见 classfiles），不要继续在 playground 硬写 `.yap`。
+Once you pass these, if the goal is web work: use `yap` locally (see classfiles); do not keep forcing `.yap` in the playground.

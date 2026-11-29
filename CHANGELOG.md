@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.7.0] - 2026-11-29
+
+### Changed
+
+- 技能正文全部改为英文：`SKILL.md` 与 `references/` 下 9 个文件（术语、代码、路由、链接与边界说明均保留原意）
+- `SKILL.md` 的 `description` 触发词同步英文（保留 `xgo`、`for..in`、`json\``、`yap` 等字面触发词）
+- 仓库内除 `README.zh-CN.md` 与历史 CHANGELOG 条目外，不再有中文文本
+
 ## [2.6.1] - 2026-11-29
 
 ### Changed

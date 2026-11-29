@@ -1,71 +1,71 @@
-# Mini Spec 蒸馏（Agent 用）
+# Mini Spec distillation (for agents)
 
-权威全文：https://github.com/goplus/xgo/blob/main/doc/spec-mini.md  
-定位（官方开篇）：**推荐最佳实践语法集**——简单、图灵完备，可优雅实现业务需求。  
-日常写码默认遵守本文件；缺口或 EBNF 细节回全文；**Full Spec**（`doc/spec.md`）补完整语法；教学示例见 `docs.md` / playground。
+Authoritative full text: https://github.com/goplus/xgo/blob/main/doc/spec-mini.md
+Stated purpose (official opening): a **recommended best-practice syntax set** — simple, Turing-complete, and able to express business requirements elegantly.
+Daily code should follow this file by default; for gaps or EBNF details go back to the full text; the **Full Spec** (`doc/spec.md`) fills in the complete grammar; tutorial examples are in `docs.md` / playground.
 
-蒸馏参考日：2026-11-29（对齐 XGo v1.8.0）。不复制整份 EBNF。
+Distilled on 2026-11-29 (aligned with XGo v1.8.0). The full EBNF is not reproduced here.
 
-## 与其它文档分工
+## How it relates to the other docs
 
-| 文档 | 用途 |
+| Doc | Purpose |
 |------|------|
-| **spec-mini** | 日常「该怎么写」的规范真源（本摘要） |
-| **spec.md** | 完整语法 / mini 未覆盖处 → 摘要 `references/spec-full.md` |
-| **doc/for.md**（1.8 新增） | `for` 语句正式规范：`for..in`、`if` 过滤、`XGo_Enum` |
-| **docs.md** + playground | 可跑教程；含 ErrWrap、推导等教学习惯 |
-| Classfile | 不在 Mini 正文展开（Classes 节标 TODO）；见 `classfiles.md` |
+| **spec-mini** | The source of truth for "how to write it" day to day (this summary) |
+| **spec.md** | Complete grammar / anything mini does not cover → see `references/spec-full.md` |
+| **doc/for.md** (new in 1.8) | Formal spec for `for`: `for..in`, `if` filtering, `XGo_Enum` |
+| **docs.md** + playground | Runnable tutorial; carries teaching idioms such as ErrWrap and comprehensions |
+| Classfile | Not covered in the Mini body (the Classes section is a TODO); see `classfiles.md` |
 
-**诚实边界**：Mini 中若干节仍为 **TODO**（如 range 细节、slice/map 字面量节标题、Classes/classfile、部分 builtin）。`for..in` 在 1.8 已有独立正式文档 `doc/for.md`，但 Mini 正文未必同步；此时以 docs 示例 + `doc/for.md` + Full Spec 为准，并标「待核对」。
+**Honest boundary**: several Mini sections are still **TODO** (e.g. range details, the slice/map literal section headings, Classes/classfile, some builtins). `for..in` has its own formal doc (`doc/for.md`) since 1.8, but the Mini body may not be synced; in that case rely on the docs examples + `doc/for.md` + Full Spec, and mark it "needs checking".
 
-## XGo 1.8 增量（Mini 之外但已正式化）
+## XGo 1.8 additions (outside Mini but now formal)
 
 ### `for..in`
 
 ```xgo
-for v in xs { … }             // 单变量绑 value
+for v in xs { … }             // one variable binds the value
 for k, v in m { … }           // key/index, value
-for x in xs if x > 0 { … }    // 可选 if 过滤
+for x in xs if x > 0 { … }    // optional if filter
 for i in :10:2 { … }          // start:end:step
 ```
 
-`for..range` 保持 Go 语义；单变量在 `for..in` 绑 **value**，在 `for..range` 绑 **index/key**。详见 `syntax.md` 与 `doc/for.md`。
+`for..range` keeps Go semantics; with one variable, `for..in` binds the **value** and `for..range` binds the **index/key**. See `syntax.md` and `doc/for.md`.
 
 ### autoclosure
 
-`__xgo_autoclosure_` 前缀标注的 `func() T` 参数：调用侧传 `T` 表达式，延迟求值；未标注参数不再隐式转换。详见 `syntax.md`。
+A `func() T` parameter prefixed with `__xgo_autoclosure_`: the caller passes a `T` expression and it is evaluated lazily; unannotated parameters no longer convert implicitly. See `syntax.md`.
 
 ### autolambda
 
-仅 classfile：`gox.mod` 的 `autolambda name(n)` 允许 `times 3 { … }` 省略 `=>`。详见 `classfiles.md`。
+Classfiles only: `autolambda name(n)` in `gox.mod` lets `times 3 { … }` omit `=>`. See `classfiles.md`.
 
-## 词法与注释（Mini 明确）
+## Lexing and comments (explicit in Mini)
 
-- 源码：UTF-8 Unicode  
-- 注释：`//`、`#`（行）、`/* */`（块）  
-- 分号规则类似 Go（多数可省略）
+- Source: UTF-8 Unicode
+- Comments: `//`, `#` (line), `/* */` (block)
+- Semicolon rules are like Go (mostly omittable)
 
-## 预声明（Mini 摘录）
+## Predeclared identifiers (Mini excerpt)
 
-类型含：`any`、`bigint`、`bigrat`、`bool`、`byte`、`error`、数值族、`rune`、`string` 等。  
-函数含：`append`、`cap`、`clear`、`copy`、`delete`、`echo`、`len`、`make`、`max`、`min`、`new`、`panic`、`print`、`printf`、`println`、`recover` 等（注释称可能继续扩充）。
+Types include: `any`, `bigint`, `bigrat`, `bool`, `byte`, `error`, the numeric family, `rune`, `string`, and more.
+Functions include: `append`, `cap`, `clear`, `copy`, `delete`, `echo`, `len`, `make`, `max`, `min`, `new`, `panic`, `print`, `printf`, `println`, `recover`, and more (the doc notes this may keep growing).
 
-`echo` ≡ 强调命令风格的 `println` 别名。
+`echo` ≡ a `println` alias that emphasizes the command style.
 
-## Mini 相对 Go 的高频增量
+## High-frequency additions over Go
 
-### 1. 命令式调用（推荐）
+### 1. Command-style calls (recommended)
 
 ```xgo
-echo "Hello world"       // CommandStmt：无括号
-echo("Hello world")      // 调用风格，等价
+echo "Hello world"       // CommandStmt: no parentheses
+echo("Hello world")      // call style, equivalent
 fmt.Println "hi"
 os.Exit 1
 ```
 
-嵌套/复杂表达式可用括号调用。
+Parenthesized calls are available for nested/complex expressions.
 
-### 2. Lambda（`=>`）
+### 2. Lambda (`=>`)
 
 ```xgo
 x => math.Sin(x)
@@ -75,20 +75,20 @@ x => math.Sin(x)
 }
 ```
 
-参数与返回类型靠推断；可作闭包。
+Parameter and return types are inferred; lambdas can be closures.
 
-### 3. 可选参数与 kwargs
+### 3. Optional parameters and kwargs
 
 ```xgo
-func run(task int, cfg Config?) { ... }   // T? 可选，默认零值
-// 调用可用 key=value（kwargs）；关键字参数须对应可选参数
+func run(task int, cfg Config?) { ... }   // T? is optional, defaults to the zero value
+// Calls may use key=value (kwargs); keyword arguments must match optional parameters
 ```
 
-### 4. 元组（tuple）
+### 4. Tuples
 
-括号类型/字面量；轻量多值分组（实现上接近匿名结构体序数字段）。用于 kwargs 配置等。细节见 Mini「Tuple types」。
+Parenthesized types/literals; lightweight multi-value grouping (implemented roughly as an anonymous struct with numbered fields). Used for things like kwargs config. See "Tuple types" in Mini.
 
-### 5. Slice / map 字面量（示例在 Mini；节内有 TODO）
+### 5. Slice / map literals (examples in Mini; section has TODOs)
 
 ```xgo
 []                   // []any
@@ -98,30 +98,30 @@ func run(task int, cfg Config?) { ... }   // T? 可选，默认零值
 {}                   // map[string]any
 ```
 
-类型可由上下文推断（传入形参类型时）。
+Types can be inferred from context (when passed to a typed parameter).
 
-### 6. 有理数等
+### 6. Rationals and friends
 
-Mini 含 **rational literals**、预声明 `bigint` / `bigrat`——数据向场景可用；一般业务可后读。
+Mini includes **rational literals** and the predeclared `bigint` / `bigrat` — useful for data-oriented work; general business code can defer this.
 
-## 语句骨架（与 Go 同族）
+## Statement skeleton (same family as Go)
 
-- `if`：条件无强制 `()`，块要 `{}`  
-- `for`：条件 / 三句式 / `for..range` / `for..in`（1.8 正式）；单变量 `in` 绑 value  
-- `switch` / `defer` / `go` 等：按 Mini 对应节；与 Go 心智接近处不重复抄
+- `if`: no mandatory `()` around the condition, block needs `{}`
+- `for`: condition / three-clause / `for..range` / `for..in` (formal in 1.8); single-variable `in` binds the value
+- `switch` / `defer` / `go` etc.: per the corresponding Mini section; where the mental model matches Go, it is not re-copied
 
-## Agent 执行规则
+## Agent rules
 
-1. 用户问「Mini Spec / 最佳实践语法」→ 以本文件回答，并链官方 URL  
-2. 写日常 `.xgo` → 优先命令风格、`=>`、`[…]`/`{…}`、可选/`kwargs`  
-3. 遍历优先 `for..in`；需要 index/key 或赋值用 `for..range`（见 `doc/for.md` / `syntax.md`）  
-4. Mini 标 TODO 或未出现的 **ErrWrap / 推导** → 引用 `docs.md`/`playground.md`/`syntax.md`，勿谎称「已写在 Mini 每一节」  
-5. Classfile → `classfiles.md`，不假装 Mini 已规范完 Classes  
-6. autoclosure / autolambda 属 1.8 新语法 → 分别见 `syntax.md` / `classfiles.md`，勿写成 Mini 正文  
-7. 与用户 Go 代码混编 → `.go` 保持合法 Go；XGo 扩展放 `.xgo`
+1. When the user asks about "Mini Spec / best-practice syntax" → answer from this file and link the official URL
+2. Writing everyday `.xgo` → prefer command style, `=>`, `[…]`/`{…}`, optional params/`kwargs`
+3. Prefer `for..in` for iteration; use `for..range` when you need the index/key or assignment (see `doc/for.md` / `syntax.md`)
+4. For **ErrWrap / comprehensions**, which Mini marks TODO or omits → point to `docs.md`/`playground.md`/`syntax.md`; never claim "it's written in every Mini section"
+5. Classfiles → `classfiles.md`; do not pretend Mini fully specifies Classes
+6. autoclosure / autolambda are 1.8 syntax → see `syntax.md` / `classfiles.md` respectively; do not present them as Mini body text
+7. When mixing with the user's Go code → `.go` stays valid Go; XGo extensions go in `.xgo`
 
-## 自检
+## Self-check
 
-- [ ] 示例能在 playground 或 `xgo run` 验证（版本差标待核对）  
-- [ ] 未把 Full Spec 专有细节说成「仅 Mini」  
-- [ ] 未整篇粘贴 EBNF 进对话  
+- [ ] Examples can be verified in the playground or with `xgo run` (mark version differences as needing verification)
+- [ ] Full-Spec-only details are not presented as "Mini only"
+- [ ] The EBNF was not pasted wholesale into the conversation

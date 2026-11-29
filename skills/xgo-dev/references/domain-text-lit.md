@@ -1,26 +1,26 @@
-# Domain Text Literals 蒸馏
+# Domain Text Literals distillation
 
-权威全文（仓库文件名拼写为 **domian**）：  
-https://github.com/goplus/xgo/blob/main/doc/domian-text-lit.md  
+Authoritative full text (the repository filename is spelled **domian**):
+https://github.com/goplus/xgo/blob/main/doc/domian-text-lit.md
 
-蒸馏参考日：2026-11-14。
+Distilled on 2026-11-29.
 
-## 定位
+## Purpose
 
-在通用代码里 **内嵌领域文本**（JSON/XML/正则/TPL/自定义格式等）：编译期检查、高亮、工具可理解语义。  
-灵感来自 Markdown 代码块，但语法刻意不完全等同 Markdown，以免 XGo 无法嵌进 Markdown。
+**Embed domain text** (JSON/XML/regex/TPL/custom formats, etc.) inside general-purpose code: compile-time checking, highlighting, and semantics that tools can understand.
+Inspired by Markdown code blocks, but the syntax is deliberately not identical to Markdown, so that XGo can still be embedded in Markdown.
 
-**术语选择**：叫 Domain Text Literals，**不叫 DSL**——这些格式通常非图灵完备，是对通用语言的 **补充**，不是另造一门完整语言。与 Classfile（SDF）并列支撑「领域友好」，机制不同：
+**Terminology**: they are called Domain Text Literals, **not a DSL** — these formats are usually not Turing-complete and are a **supplement** to a general-purpose language, not a separate complete language. Alongside Classfiles (SDF) they support "domain friendliness", but the mechanism differs:
 
 | | Domain Text Literal | Classfile |
 |--|---------------------|-----------|
-| 形态 | `tag\`content\`` | 专用后缀文件（`.yap` 等） |
-| 作用 | 嵌数据/文法/标记文本 | 抽象应用骨架与领域 API |
-| 扩展 | 包内全局 `New(string)` | `gox.mod` + 基类 |
+| Form | `tag\`content\`` | Dedicated-suffix files (`.yap` etc.) |
+| Role | Embed data/grammar/markup text | Abstract the application skeleton and domain API |
+| Extension | Package-level `New(string)` | `gox.mod` + base class |
 
-另：`c"…"` / `py"…"` 属 **LLGo 互通字符串**（见 `llgo-interop.md` / `spec-full.md`），语法是前缀引号，**不是**本文的 `tag\`…\`` 形态。
+Also note: `c"…"` / `py"…"` are **LLGo interop strings** (see `llgo-interop.md` / `spec-full.md`); syntactically they are prefixed quotes, **not** the `tag\`…\`` form described here.
 
-## 语法
+## Syntax
 
 ```xgo
 result := domainTag`content`
@@ -29,33 +29,33 @@ result := domainTag`> param1, param2
 content
 `
 
-// 静态且应永真有效 → 加 !（失败则 panic）
+// Static and expected to always be valid → add ! (panics on failure)
 config := json`{"port": 8080}`!
 ```
 
-无 `!` 时按返回值处理 error（与文档一致；动态/`${}` 场景显式处理）。
+Without `!` the error is handled as a return value (consistent with the docs; handle dynamic/`${}` cases explicitly).
 
-## 编译模型（已核实）
+## Compilation model (verified)
 
 ```text
 json`{"key": "value"}`  →  json.New(`{"key": "value"}`)
 ```
 
-`domainTag` = 包名；该包须有全局 `func New(string) …`（可带 error）。
+`domainTag` is the package name; that package must have a global `func New(string) …` (it may return an error).
 
-## 内置格式（官方列举）
+## Built-in formats (as listed officially)
 
-| Tag | 用途 | 备注 |
+| Tag | Purpose | Notes |
 |-----|------|------|
-| `tpl` | 文法式文本处理（相对正则更清晰） | 见仓库 `tpl/README.md` |
-| `json` | 内联 JSON | 例：`config.port` |
-| `xml` | XML 文档 | |
-| `csv` | 表格数据 | |
-| `html` | HTML 解析 | 需 `golang.org/x/net/html` |
-| `regexp` | 正则 | `pattern.matchString(…)` |
-| `regexposix` | POSIX 正则 | |
+| `tpl` | Grammar-style text processing (clearer than regex) | see `tpl/README.md` in the repo |
+| `json` | Inline JSON | e.g. `config.port` |
+| `xml` | XML documents | |
+| `csv` | Tabular data | |
+| `html` | HTML parsing | requires `golang.org/x/net/html` |
+| `regexp` | Regular expressions | `pattern.matchString(…)` |
+| `regexposix` | POSIX regular expressions | |
 
-示例（静态 + `!`）：
+Examples (static + `!`):
 
 ```xgo
 config := json`{
@@ -73,9 +73,9 @@ term = INT % ("*" | "/")
 `!
 ```
 
-## 自定义格式
+## Custom formats
 
-包内实现 `New(string) (T, error)`（或文档允许的返回形），再：
+Implement `New(string) (T, error)` in the package (or the return shape the docs allow), then:
 
 ```xgo
 import "myproject/sql"
@@ -84,25 +84,25 @@ SELECT id, name FROM users WHERE active = true
 `!
 ```
 
-## 最佳实践（官方）
+## Best practices (official)
 
-1. 静态字面量用 `!` 尽早失败  
-2. 动态/可能失败的显式处理 error  
-3. 字面量只承载该领域文本，不混杂无关逻辑  
-4. 编辑器开对应高亮；自定义格式写清文档  
+1. Use `!` for static literals so failures surface early
+2. Handle errors explicitly for dynamic or failure-prone content
+3. Keep the literal to that domain's text only; do not mix in unrelated logic
+4. Enable the matching editor highlighting; document custom formats clearly
 
-工具收益：`xgo fmt`、IDE、静态分析可理解嵌入文本（非普通字符串）。
+Tooling benefit: `xgo fmt`, IDEs, and static analysis can understand the embedded text (it is not an ordinary string).
 
-## Agent 规则
+## Agent rules
 
-1. 问 domain text / `json\`` / `tpl\`` / `regexp\`` / 领域文本字面量 → **本文件**  
-2. 问 yap/spx 框架 → `classfiles.md`，可一句对比「文件骨架 vs 内嵌文本」  
-3. 问 `c"`/`py"` → **不是**本机制；转 `llgo-interop.md`  
-4. 勿把 Domain Text Literals 说成「又造了一门完整 DSL 语言」  
-5. 自定义格式必须提到 `New(string)` 约定  
+1. Questions about domain text / `json\`` / `tpl\`` / `regexp\`` / domain text literals → **this file**
+2. Questions about yap/spx frameworks → `classfiles.md`, with a one-line contrast of "file skeleton vs embedded text"
+3. `c"`/`py"` → **not** this mechanism; switch to `llgo-interop.md`
+4. Never describe Domain Text Literals as "yet another complete DSL language"
+5. Always mention the `New(string)` convention for custom formats
 
-## 自检
+## Self-check
 
-- [ ] 示例用反引号 `tag\`…\``，未与 `c"` 混淆  
-- [ ] 静态例优先带 `!` 并说明 panic 语义  
-- [ ] 官方文件名拼写 `domian-text-lit.md` 链对  
+- [ ] Examples use backtick `tag\`…\`` and are not confused with `c"`
+- [ ] Static examples prefer `!`, with the panic semantics explained
+- [ ] The official filename is linked with its upstream spelling `domian-text-lit.md`

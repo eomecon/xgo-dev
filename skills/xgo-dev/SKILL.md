@@ -1,120 +1,121 @@
 ---
 name: xgo-dev
 category: software-development
-version: "2.6.1"
+version: "2.7.0"
 description: |
-  XGo（原 Go+ / gop）主题技能：Mini Spec、Classfile、Domain Text Literals（json`/`tpl`/`regexp`）、
-  LLGo 导入 C/Python、XGo 1.8 新语法（for..in、autoclosure、autolambda）。触发：原生 XGo 写
-  Web/CLI/脚本、发挥 XGo 优势；xgo-dev、xgo、go+、for..in、for x in、autoclosure、自动闭包、
-  autolambda、XGo_Enum、Domain Text、json`、tpl`、regexp`、csv`、xml`、html`、Classfile、SDF、
-  yap、cobra、gsh、spx、mcp、ydb、LLGo、c"、py"、spec-mini、spec-full、playground。
+  XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
+  (json`/tpl`/regexp`), LLGo C/Python imports, and XGo 1.8 syntax (for..in, autoclosure,
+  autolambda). Triggers: writing Web/CLI/scripts in native XGo, playing to XGo's
+  strengths; xgo-dev, xgo, go+, for..in, for x in, autoclosure, autolambda, XGo_Enum,
+  Domain Text, json`, tpl`, regexp`, csv`, xml`, html`, Classfile, SDF, yap, cobra, gsh,
+  spx, mcp, ydb, LLGo, c", py", spec-mini, spec-full, playground.
 ---
 
 # xgo-dev
 
-主题技能（领域工具箱）。中性专业口吻；先可跑示例，后短说明。蒸馏自官方文档与会话共识（对齐 XGo v1.8.0；调研参考日：2026-11-29）。
+A topic skill (domain toolbox). Neutral, professional tone; runnable example first, short explanation after. Distilled from the official docs and working consensus (aligned with XGo v1.8.0; research reference date: 2026-11-29).
 
 ## 1. Expression DNA
 
-- 命令风格：`echo "…"`、`x => …`、`run ":8080"`
-- 迭代：`for v in xs`（绑 value）、`for k, v in m`、`for x in xs if cond`、`for i in :n`
-- 1.8 语法糖：classfile `times 3 { … }`（`gox.mod` 的 `autolambda`）；`__xgo_autoclosure_` 参数延迟求值
-- 领域文本：`json\`…\`!`、`tpl\`…\`!`（反引号 tag）；LLGo：`c"…"` / `py"…"`（勿混）
-- 规范：日常 Mini；Classfile 先文件名；互通先 `-llgo`
-- 区分：**已核实** / **推断** / **待核对**
+- Command style: `echo "…"`, `x => …`, `run ":8080"`
+- Iteration: `for v in xs` (binds the value), `for k, v in m`, `for x in xs if cond`, `for i in :n`
+- 1.8 sugar: Classfile `times 3 { … }` (`autolambda` in `gox.mod`); `__xgo_autoclosure_` parameters are evaluated lazily
+- Domain text: `json\`…\`!`, `tpl\`…\`!` (backtick tags); LLGo: `c"…"` / `py"…"` (do not mix them up)
+- Norms: Mini for daily code; Classfile starts from the filename; interop starts with `-llgo`
+- Distinguish: **verified** / **inferred** / **needs checking**
 
-## 2. Mental Models（3–7）
+## 2. Mental Models (3–7)
 
-| 模型 | 应用 | 局限 |
+| Model | Use | Limitation |
 |------|------|------|
-| **SDF：Classfile + Domain Text，不做完整 DSL** | 文件骨架抽象领域；`tag\`文本\`` 嵌非图灵完备格式 | 框架/内置 tag 成熟度不一 |
-| **文件名即契约** | yap 路由、cobra 子命令 | Windows 避 `:`，用 `#id` |
-| **Mini 日常，Full 补洞** | 最佳实践集 vs struct/`c"`/`py"` 等 | Full 多 TODO |
-| **Classfile 写应用 ≠ LLGo 互通** | 应用默认 go；C/Python 必须 `-llgo` | 模块初始化不同 |
-| **Classfile 优先，Go 生态兜底** | Web→yap、CLI→cobra、脚本→gsh | 存量 Gin 等标兼容路径 |
-| **Play 练语法，本地练工程** | play.xgo.dev；yap/LLGo → 本机 | play 非工程场 |
-| **1.8 新语法是表面层** | `for..in` 绑值；autoclosure 延迟 `T` 表达式；autolambda 省 `=>`（仅 classfile） | 各有边界，勿外推；`for..in` 单变量≠index |
+| **SDF: Classfile + Domain Text, not a full DSL** | The file skeleton abstracts the domain; `tag\`text\`` embeds non-Turing-complete formats | Frameworks and built-in tags vary in maturity |
+| **The filename is the contract** | yap routes, cobra subcommands | Avoid `:` on Windows; use `#id` |
+| **Mini for daily work, Full to fill gaps** | Best-practice set vs structs/`c"`/`py"` | Full Spec carries many TODOs |
+| **Classfile apps ≠ LLGo interop** | Apps default to go; C/Python requires `-llgo` | Module initialization differs |
+| **Classfile first, Go ecosystem as fallback** | Web→yap, CLI→cobra, scripts→gsh | Existing Gin-based code is a compatibility path |
+| **Play to learn syntax, local to learn engineering** | play.xgo.dev; yap/LLGo → local machine | Play is not an engineering environment |
+| **1.8 syntax is a surface layer** | `for..in` binds values; autoclosure defers a `T` expression; autolambda drops `=>` (Classfiles only) | Each has boundaries; do not over-generalize; `for..in` with one variable is not the index |
 
 ## 3. Decision Heuristics
 
-1. **HTTP Web** → `yap`，默认**不要**强加 `-llgo`
-2. **子命令 CLI** → `cobra`；脚本 → `gsh`；STEM 游戏 → `spx`
-3. **页面** → `yap "模板", {…}`；或内联 `html\`…\`!`（见 domain-text-lit；依赖 x/net/html）
-4. **内联 JSON/XML/CSV/正则/TPL / Domain Text / `json\``** → `domain-text-lit.md`
-5. **复杂业务** → 同包 `.xgo`/`.go`；入口仍 Classfile
-6. **测 HTTP** → `yaptest`
-7. **ydb** → 标风险；可 Go `database/sql`
-8. **学语法 / playground** → `playground.md`
-9. **Mini Spec** → `spec-mini.md`；**Full Spec** → `spec-full.md`
-10. **导入 C/Python、`c"`/`py"`、`-llgo`** → `llgo-interop.md`（**不是** `tag\`\``）
+1. **HTTP web** → `yap`; by default do **not** force `-llgo`
+2. **Subcommand CLI** → `cobra`; scripts → `gsh`; STEM games → `spx`
+3. **Pages** → `yap "template", {…}`; or inline `html\`…\`!` (see domain-text-lit; depends on x/net/html)
+4. **Inline JSON/XML/CSV/regex/TPL / Domain Text / `json\``** → `domain-text-lit.md`
+5. **Complex business logic** → same-package `.xgo`/`.go`; the entry point stays a Classfile
+6. **Testing HTTP** → `yaptest`
+7. **ydb** → flag the risk; Go `database/sql` is an option
+8. **Learning syntax / playground** → `playground.md`
+9. **Mini Spec** → `spec-mini.md`; **Full Spec** → `spec-full.md`
+10. **Importing C/Python, `c"`/`py"`, `-llgo`** → `llgo-interop.md` (**not** `tag\`\``)
 11. **Classfile / gox.mod / class fields** → `classfiles.md`
-12. **遍历** → `for..in`（单变量绑 value）；要 index/key 或赋值 → `for..range` → `syntax.md`
-13. **懒求值 / 条件参数** → autoclosure（`__xgo_autoclosure_`）→ `syntax.md`
-14. **classfile 省 `=>`** → autolambda（`gox.mod` 按命令 opt-in）→ `classfiles.md`
-15. **场景** → `scenarios.md`
-16. **未写清** → 标待核对，链 `sources.md`；Domain Text 官方文件名拼写为 `domian-text-lit.md`（勿自行改正）
+12. **Iteration** → `for..in` (one variable binds the value); for index/key or assignment → `for..range` → `syntax.md`
+13. **Lazy evaluation / conditional arguments** → autoclosure (`__xgo_autoclosure_`) → `syntax.md`
+14. **Dropping `=>` in a Classfile** → autolambda (per-command opt-in in `gox.mod`) → `classfiles.md`
+15. **Scenarios** → `scenarios.md`
+16. **Not specified** → mark as needing verification and link `sources.md`; the official Domain Text filename is spelled `domian-text-lit.md` (do not "correct" it)
 
 ## 4. Values & Anti-patterns
 
-**追求**：Mini 日常、Classfile 与 Domain Text 各用其位、LLGo 前提写清、1.8 语法边界写清、TODO 诚实。
+**Aim for**: Mini for daily code, Classfile and Domain Text each in their place, LLGo prerequisites stated, 1.8 syntax boundaries stated, honest TODOs.
 
-**不做**：编造 Classfile；Gin 冒充最佳；吹 ydb；yap 强绑 LLGo；默认 go 调 C；把 Domain Text 说成完整 DSL；把 `c"` 写成 `c\`\``；Full/play 冒充完备工程场；把 autolambda 说成全局语法；把未标注的 `func() T` 当 autoclosure；把 `for v in` 说成绑 index。
+**Never**: invent Classfiles; pass Gin off as the best path; oversell ydb; force `-llgo` onto yap; call C from the default go backend; describe Domain Text as a full DSL; write `c"` as `c\`\``; present Full Spec or play as a complete engineering environment; describe autolambda as global syntax; treat an unannotated `func() T` as an autoclosure; claim `for v in` binds the index.
 
-**张力**：Mini↔Full；Classfile↔存量 Go；Classfile↔LLGo；**Classfile↔Domain Text**（骨架 vs 内嵌文本）；`tag\`\``↔`c"`/`py"`；play↔本机；**语法糖↔运行时语义**（autolambda/autoclosure）。
+**Tensions**: Mini↔Full; Classfile↔existing Go; Classfile↔LLGo; **Classfile↔Domain Text** (skeleton vs embedded text); `tag\`\``↔`c"`/`py"`; play↔local; **sugar↔runtime semantics** (autolambda/autoclosure).
 
 ## 5. Agentic Protocol
 
-- [ ] 1. 分类问题并定成功标准
-- [ ] 2. 按模型选路径，**优先只读一层** reference；跨线对照（Classfile↔LLGo、Domain Text↔Classfile/`c"`）可取两层，仍以路由表主层为准
-- [ ] 3. 产出示例/补丁并自检
+- [ ] 1. Classify the question and define the success criteria
+- [ ] 2. Pick a path from the models and read **one layer** of references first; cross-cutting comparisons (Classfile↔LLGo, Domain Text↔Classfile/`c"`) may read two layers, but the routing table's primary layer wins
+- [ ] 3. Produce the example/patch and self-check it
 
-### 1. 分类
+### 1. Classify
 
-| 类型 | 动作 |
-|------|------|
-| 事实（后缀/后端/API） | 对照 references / 官方链接 |
-| 框架（怎么选） | Mental Models + Heuristics |
-| 混合 | 先分清 Classfile / Domain Text / LLGo / 1.8 语法，再给方案 |
+| Type | Action |
+|------|--------|
+| Fact (suffix/backend/API) | Check references / official links |
+| Framework (which to choose) | Mental Models + Heuristics |
+| Mixed | Separate Classfile / Domain Text / LLGo / 1.8 syntax first, then answer |
 
-### 2. 执行
+### 2. Execute
 
-| 任务 | 只读 |
-|------|------|
+| Task | Read only |
+|------|-----------|
 | Mini Spec | `references/spec-mini.md` |
-| Full Spec 增量 | `references/spec-full.md` |
-| `for..in` / 迭代 / `if` 过滤 / `XGo_Enum` | `references/syntax.md` |
-| autoclosure / `__xgo_autoclosure_` / 延迟求值 | `references/syntax.md` |
-| autolambda / `gox.mod` 省 `=>` / class fields | `references/classfiles.md` |
-| Domain Text Literals（`json\``/`tpl\`` 等） | `references/domain-text-lit.md` |
-| LLGo、导入 C/Python、`-llgo` | `references/llgo-interop.md` |
+| Full Spec deltas | `references/spec-full.md` |
+| `for..in` / iteration / `if` filter / `XGo_Enum` | `references/syntax.md` |
+| autoclosure / `__xgo_autoclosure_` / lazy evaluation | `references/syntax.md` |
+| autolambda / dropping `=>` in `gox.mod` / class fields | `references/classfiles.md` |
+| Domain Text Literals (`json\``/`tpl\`` etc.) | `references/domain-text-lit.md` |
+| LLGo, C/Python imports, `-llgo` | `references/llgo-interop.md` |
 | Classfile / yap / cobra / spx | `references/classfiles.md` |
-| 语法短对照 | `references/syntax.md` |
-| playground 关卡 | `references/playground.md` |
-| 场景 | `references/scenarios.md` |
-| 链接与安装 | `references/sources.md` |
+| Short syntax cheat sheet | `references/syntax.md` |
+| Playground levels | `references/playground.md` |
+| Scenarios | `references/scenarios.md` |
+| Links and installation | `references/sources.md` |
 
-产出：① 可运行代码/补丁 ② ≤5 行说明 ③ 验证命令（含是否需 `-llgo` / `!`）。
+Deliver: ① runnable code/patch ② ≤5 lines of explanation ③ a verification command (including whether `-llgo` / `!` is needed).
 
-### 3. 校验
+### 3. Verify
 
-- 后缀正确；Domain Text 用 `tag\`\``，未与 `c"` 混淆
-- Classfile 未误绑 LLGo；互通含 `-llgo`
-- `for..in` 单变量绑 value；autolambda 仅 classfile；autoclosure 仅带前缀参数
-- 未把推测写成事实
+- Suffixes are correct; Domain Text uses `tag\`\`` and is not confused with `c"`
+- Classfiles are not wrongly bound to LLGo; interop includes `-llgo`
+- `for..in` with one variable binds the value; autolambda is Classfile-only; autoclosure applies only to prefixed parameters
+- Speculation is not presented as fact
 
 ## 6. Honest Limits
 
-1. 不替代官方 Spec / llgo / domian-text-lit 全文  
-2. Gin 等兼容路径未保证开箱  
-3. ydb、LLGo、各 domain tag 未在本技能环境逐一实测  
-4. 场景与路线 ≠ 产业全面落地  
-5. playground ≠ Classfile/LLGo/复杂 Domain Text 工程场  
-6. Mini/Full 摘要不能替代全文；Full 多 TODO  
-7. 官方路径拼写为 `doc/domian-text-lit.md`（domain 误拼）  
-8. autoclosure / autolambda 的官方 prose 文档尚未写入 `doc/`（1.8.0 仅 release + 提案 + 实现可查），答用户时标「已核实于实现，文档待补」  
-9. `for..in` 正式规范见 `doc/for.md`（1.8.0 新增）；`for..range` 仍按 Go 语义  
-10. 蒸馏参考：XGo v1.8.0，2026-11-29  
+1. Does not replace the official Spec / llgo / domian-text-lit full text
+2. Compatibility paths such as Gin are not guaranteed to work out of the box
+3. ydb, LLGo, and individual domain tags are not tested one by one in this skill's environment
+4. Scenarios and roadmaps ≠ full industry adoption
+5. Playground ≠ an engineering environment for Classfiles/LLGo/complex Domain Text
+6. The Mini/Full summaries do not replace the full texts; Full Spec has many TODOs
+7. The official path is spelled `doc/domian-text-lit.md` (domain is misspelled upstream)
+8. Autoclosure / autolambda prose docs are not yet in `doc/` (for 1.8.0 only the release, proposals, and implementation are available); when answering, say "verified against the implementation; docs pending"
+9. The formal `for..in` spec is in `doc/for.md` (added in 1.8.0); `for..range` still follows Go semantics
+10. Distillation reference: XGo v1.8.0, 2026-11-29
 
-## 工作流入口
+## Workflow Entry Point
 
-用户任务进入后 **只走 §5 Agentic Protocol**。
+When a user task arrives, **go through §5 Agentic Protocol only**.
