@@ -1,10 +1,26 @@
 # XGo syntax essentials (relative to Go)
 
-**Daily source of truth**: `references/spec-mini.md` ← official [spec-mini.md](https://github.com/goplus/xgo/blob/main/doc/spec-mini.md)
+**Daily source of truth**: Mini Spec ← official [spec-mini.md](https://github.com/goplus/xgo/blob/main/doc/spec-mini.md)
 **Complete deltas**: `references/spec-full.md` ← official [spec.md](https://github.com/goplus/xgo/blob/main/doc/spec.md)
 Tutorial examples: `doc/docs.md` / `references/playground.md`
 
-This file is the shortest cheat sheet to keep at hand while developing; rules and boundaries defer to the spec-mini distillation.
+This file is the shortest cheat sheet to keep at hand while developing; rules and boundaries defer to the Mini Spec.
+
+## Mini Spec overview
+
+**Stated purpose**: a **recommended best-practice syntax set** — simple, Turing-complete, and able to express business requirements elegantly. Daily code should follow Mini Spec by default; for gaps or EBNF details go back to the full text.
+
+**Honest boundary**: several Mini sections are still **TODO** (e.g. range details, the slice/map literal section headings, Classes/classfile, some builtins). `for..in` has its own formal doc (`doc/for.md`) since 1.8, but the Mini body may not be synced; in that case rely on the docs examples + `doc/for.md` + Full Spec, and mark it "needs checking".
+
+**Predeclared identifiers** (Mini excerpt):
+- Types: `any`, `bigint`, `bigrat`, `bool`, `byte`, `error`, the numeric family, `rune`, `string`, and more.
+- Functions: `append`, `cap`, `clear`, `copy`, `delete`, `echo`, `len`, `make`, `max`, `min`, `new`, `panic`, `print`, `printf`, `println`, `recover`, and more.
+- `echo` ≡ a `println` alias that emphasizes the command style.
+
+**Lexing and comments**:
+- Source: UTF-8 Unicode
+- Comments: `//`, `#` (line), `/* */` (block)
+- Semicolon rules are like Go (mostly omittable)
 
 ## Command style and calls
 
@@ -25,6 +41,20 @@ echo m.a, m["a"]            // field sugar appears mostly in docs; key access fo
 ```
 
 `:=` declares and initializes; `=` assigns.
+
+**Slice / map literals** (examples in Mini; section has TODOs):
+
+```xgo
+[]                   // []any
+[1, 2, 3]            // []int
+["Hi", 100]          // []any
+{"Monday": 1}        // map[string]int
+{}                   // map[string]any
+```
+
+Types can be inferred from context (when passed to a typed parameter).
+
+**Rationals and friends**: Mini includes **rational literals** and the predeclared `bigint` / `bigrat` — useful for data-oriented work; general business code can defer this.
 
 ## Control flow
 
@@ -77,6 +107,15 @@ func add(x int, y int) int {
 func run(task int, cfg Config?) { ... }  // optional parameter
 y := sort.Slice(a, (i, j) => a[i] < a[j])   // lambda as a callback; parenthesized and command calls are equivalent (pattern matches the docs' higher-order functions)
 ```
+
+**Optional parameters and kwargs**:
+
+```xgo
+func run(task int, cfg Config?) { ... }   // T? is optional, defaults to the zero value
+// Calls may use key=value (kwargs); keyword arguments must match optional parameters
+```
+
+**Tuples**: Parenthesized types/literals; lightweight multi-value grouping (implemented roughly as an anonymous struct with numbered fields). Used for things like kwargs config. See "Tuple types" in Mini.
 
 ## ErrWrap and comprehensions
 

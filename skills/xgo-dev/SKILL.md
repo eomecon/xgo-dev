@@ -1,7 +1,7 @@
 ---
 name: xgo-dev
 category: software-development
-version: "2.9.0"
+version: "3.0.0"
 description: |
   XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
   (json`/tpl`/regexp`), LLGo C/Python imports, XGo 1.8 syntax (for..in, autoclosure,
@@ -9,9 +9,8 @@ description: |
   (XGo := C × Go × Python × JS + Scratch). Triggers: writing Web/CLI/scripts in native
   XGo, multi-language fusion, optimal path selection; xgo-dev, xgo, go+, for..in,
   for x in, autoclosure, autolambda, XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`,
-  xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-mini,
-  spec-full, playground, pure-xgo-patterns, official-project-layout, classfile-vs-go,
-  xgo-ecosystem.
+  xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-full,
+  playground, pure-xgo-patterns, official-project-layout, classfile-vs-go, xgo-ecosystem.
 ---
 
 # xgo-dev
@@ -51,14 +50,21 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 6. **Importing C/Python** (`c"`/`py"`/`-llgo`) → `llgo-interop.md`
 7. **Iteration** → `for..in` (one variable binds the value) / autoclosure / `for..range` → `syntax.md`
 8. **Classfile mechanics** (gox.mod / class fields / autolambda) → `classfiles.md`
-9. **Spec / syntax / playground** → `spec-mini.md` / `spec-full.md` / `syntax.md` / `playground.md`
-10. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `scenarios.md`
+9. **Spec / syntax / playground** → `spec-full.md` / `syntax.md` / `playground.md`
+10. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `xgo-ecosystem.md`
 11. **Multi-language fusion / unified ecosystem / C+Python+JS integration / optimal path selection** → `xgo-ecosystem.md`
 12. **Not specified** → mark as needing verification and link `sources.md`
 
 ## 4. Values & Anti-patterns
 
 **Aim for**: Mini for daily code, Classfile and Domain Text each in their place, LLGo prerequisites stated, 1.8 syntax boundaries stated, honest TODOs, zero Go boilerplate in `.xgo`.
+
+**"Playing to XGo's strengths" checklist** (from scenarios.md):
+- [ ] Is the entry point a Classfile suffix rather than pure Go boilerplate registration?
+- [ ] Did you use command style / domain directives (`json`, `run`, `short`)?
+- [ ] Do you mix in `.go` only where needed, rather than the other way around?
+
+If every answer is no, the design may just be "Go that happens to compile", without using the SDF.
 
 **Never**: invent Classfiles; pass Gin off as the best path; oversell ydb; force `-llgo` onto yap; call C from the default go backend; describe Domain Text as a full DSL; write `c"` as `c\`\``; present Full Spec or play as a complete engineering environment; describe autolambda as global syntax; treat an unannotated `func() T` as an autoclosure; claim `for v in` binds the index; write `package main` or `func main()` in `.xgo`; use `[]int{...}` or `map[string]int{...}` (use `[...]` / `{"k":v}`); use `if err != nil` (use `!` or `?:`); use `fmt.Sprintf` (use `${}` interpolation).
 
@@ -82,18 +88,14 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 
 | Task | Read only |
 |------|-----------|
-| Mini Spec | `references/spec-mini.md` |
 | Full Spec deltas | `references/spec-full.md` |
-| `for..in` / iteration / `if` filter / `XGo_Enum` | `references/syntax.md` |
-| autoclosure / `__xgo_autoclosure_` / lazy evaluation | `references/syntax.md` |
-| autolambda / dropping `=>` in `gox.mod` / class fields | `references/classfiles.md` |
+| `for..in` / iteration / autoclosure / lambda | `references/syntax.md` |
+| autolambda / class fields / gox.mod | `references/classfiles.md` |
 | Domain Text Literals (`json\``/`tpl\`` etc.) | `references/domain-text-lit.md` |
 | LLGo, C/Python imports, `-llgo` | `references/llgo-interop.md` |
 | Classfile / yap / cobra / spx | `references/classfiles.md` |
-| Short syntax cheat sheet | `references/syntax.md` |
 | Playground levels | `references/playground.md` |
-| Scenarios | `references/scenarios.md` |
-| Pure XGo patterns / scenario→feature map | `references/pure-xgo-patterns.md` |
+| Pure XGo patterns / 6 iron rules / code examples | `references/pure-xgo-patterns.md` |
 | Official project layout / yap/cobra structure | `references/official-project-layout.md` |
 | Classfile vs Go / SDF philosophy / complexity | `references/classfile-vs-go.md` |
 | Multi-language fusion / unified ecosystem / optimal path | `references/xgo-ecosystem.md` |

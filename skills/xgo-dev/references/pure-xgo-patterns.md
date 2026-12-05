@@ -1,7 +1,8 @@
-# XGo 纯血模式：场景 → 特性速查
+# XGo 纯血模式：六条铁律与反模式
 
 > 蒸馏日 2026-12-05，对齐 XGo v1.8.0。
 > 目标：写 `.xgo` 时**零 Go 样板**，每条铁律落到具体场景。
+> 场景→特性映射：见 `references/xgo-ecosystem.md`。
 
 ## 1. 六条铁律（速记）
 
@@ -14,26 +15,9 @@
 | 5 | Lambda | `func(x int) int { return x*2 }` | `x => x*2` |
 | 6 | LLGo 融合 | 写 Cgo 包装层 | `import "c"` / `py.std.xxx`（需 `-llgo`） |
 
-## 2. 场景 → 特性对照表（明天查这个）
+## 2. 场景代码示例（纯血，可直接跑）
 
-| 场景 | 首选特性 | Classfile | 备注 |
-|------|---------|-----------|------|
-| **数据脚本**（CSV/JSON 处理） | 字面量 + `for..in` + ErrWrap `!` | 不需要 | 单文件 `.xgo`，`xgo run` 直接跑 |
-| **配置文件解析** | Domain Text `json\`\`` / `yaml\`\`` | 不需要 | 编译期校验，加 `!` 早失败 |
-| **Web API / 小站** | yap Classfile + 文件名路由 | `.yap` | 默认 go 后端，**不要** `-llgo` |
-| **CLI 子命令工具** | cobra Classfile | `*_app.gox` + `*_cmd.gox` | 文件名即子命令 |
-| **运维/Shell 脚本** | gsh Classfile | `.gsh` | `xgo run script.gsh` |
-| **正则/文本解析** | Domain Text `regexp\`\`` | 不需要 | `pattern.matchString(s)` |
-| **游戏 / STEM 教学** | spx Classfile | `.spx` | Scratch 兼容 |
-| **调 C 库**（sqlite/raylib） | LLGo + `c"..."` | 需要 `-llgo` | `xgo mod init -llgo` |
-| **调 Python**（torch/numpy） | LLGo + `py"..."` | 需要 `-llgo` | `import "py/std"` |
-| **惰性求值 / 条件等待** | autoclosure（1.8） | 不需要 | 参数前缀 `__xgo_autoclosure_` |
-| **DSL 风格 API**（游戏事件） | autolambda（1.8） | Classfile only | `gox.mod` 里 `autolambda times(1)` |
-| **模板渲染页面** | yap + `yap "tpl", {...}` | `.yap` | 或 `html\`...\`!` |
-
-## 3. 场景代码示例（纯血，可直接跑）
-
-### 3.1 数据脚本：CSV → JSON 过滤
+### 2.1 数据脚本：CSV → JSON 过滤
 
 ```xgo
 // csv2json.xgo — xgo run csv2json.xgo
@@ -55,7 +39,7 @@ for row in result {
 
 **用到了**：字面量 `[{...}]`、`for..in` + `if` 过滤、`!` 错误传播、`${}` 插值、命令式 `echo`。
 
-### 3.2 配置文件：Domain Text 内嵌 JSON
+### 2.2 配置文件：Domain Text 内嵌 JSON
 
 ```xgo
 // config.xgo
@@ -70,7 +54,7 @@ echo "启动 ${cfg.host}:${cfg.port}，debug=${cfg.debug}"
 
 **用到了**：`json\`\`` Domain Text、`!` 静态校验（编译期保证合法 JSON）。
 
-### 3.3 Web API：yap 最小服务
+### 2.3 Web API：yap 最小服务
 
 ```xgo
 // main.yap
@@ -92,7 +76,7 @@ json {
 
 **用到了**：yap 文件名路由、`json {...}` 指令、`${id}` 插值。**不需要** `-llgo`。
 
-### 3.4 CLI 工具：cobra 子命令
+### 2.4 CLI 工具：cobra 子命令
 
 ```gox
 // mycli_app.gox
@@ -115,7 +99,7 @@ run args => {
 
 **用到了**：cobra Classfile、文件名即子命令、`flag:` 字段标签。
 
-### 3.5 运维脚本：gsh
+### 2.5 运维脚本：gsh
 
 ```xgo
 // deploy.gsh — xgo run deploy.gsh
@@ -128,7 +112,7 @@ echo "Done."
 
 **用到了**：gsh 脚本模式、命令式 `run`。
 
-### 3.6 正则解析：Domain Text regexp
+### 2.6 正则解析：Domain Text regexp
 
 ```xgo
 // parse.xgo
@@ -146,7 +130,7 @@ for s in tests {
 
 **用到了**：`regexp\`\`` Domain Text、`!` 静态校验、`for..in`。
 
-### 3.7 LLGo：调 C 库（sqlite）
+### 2.7 LLGo：调 C 库（sqlite）
 
 ```sh
 xgo mod init -llgo myapp
@@ -163,7 +147,7 @@ c.printf c"Connecting to SQLite...\n"
 
 **用到了**：`-llgo` 模块、`c"..."` C 字符串、`import "c"`。**必须** `-llgo`。
 
-### 3.8 LLGo：调 Python（numpy）
+### 2.8 LLGo：调 Python（numpy）
 
 ```xgo
 // py_demo.xgo
@@ -177,7 +161,7 @@ std.print py"Mean: ${mean}"
 
 **用到了**：`py"..."` Python 字符串、`import "py/..."`。**必须** `-llgo`。
 
-### 3.9 autoclosure（1.8）：惰性条件
+### 2.9 autoclosure（1.8）：惰性条件
 
 ```xgo
 // wait.xgo
@@ -199,7 +183,7 @@ echo "Ready!"
 
 **用到了**：`__xgo_autoclosure_` 前缀、惰性求值。
 
-### 3.10 autolambda（1.8）：DSL 风格
+### 2.10 autolambda（1.8）：DSL 风格
 
 ```gox
 // gox.mod（spx 项目）
@@ -220,7 +204,7 @@ times 5 {
 
 **用到了**：autolambda 省略 `=>`、Classfile only。
 
-## 4. 反模式对照（禁 vs 推荐）
+## 3. 反模式对照（禁 vs 推荐）
 
 | 禁 ❌ | 推荐 ✅ |
 |------|--------|
@@ -233,7 +217,7 @@ times 5 {
 | 写 Cgo 包装层 | `import "c"` + `-llgo` |
 | yap 项目加 `-llgo` | yap 用默认 go 后端 |
 
-## 5. 决策流程（明天写代码前过一遍）
+## 4. 决策流程（明天写代码前过一遍）
 
 ```
 要写什么？
@@ -246,7 +230,7 @@ times 5 {
 └─ 不确定 → 先问：需要文件名路由吗？需要子命令吗？需要 C/Python 吗？
 ```
 
-## 6. 诚实边界
+## 5. 诚实边界
 
 - `${expr}` 插值在**双引号和反引号字符串**里都支持（官方 `goodbye-printf.md`）
 - `for..in` 单变量绑定**值**，不是索引（1.8 正式 spec 在 `doc/for.md`）
@@ -254,10 +238,10 @@ times 5 {
 - LLGo 路径（`c"` / `py"`）**必须** `-llgo`，不要和 Domain Text `tag\`\`` 混淆
 - yap / cobra / gsh **不需要** `-llgo`，默认 go 后端即可
 
-## 7. Agent 规则
+## 6. Agent 规则
 
-1. 用户问"明天用什么特性" → 直接给 §2 场景对照表
-2. 用户给具体场景 → 从 §3 挑对应代码示例
-3. 用户写 Go 样板 → 用 §4 反模式对照纠正
+1. 用户问"明天用什么特性" → 给 `xgo-ecosystem.md` 的场景→特性对照表
+2. 用户给具体场景 → 从 §2 挑对应代码示例
+3. 用户写 Go 样板 → 用 §3 反模式对照纠正
 4. 涉及 C/Python → 强调 `-llgo`，不要误用 Domain Text 语法
 5. 涉及 yap/cobra/gsh → 走 Classfile 路径，不要加 `-llgo`
