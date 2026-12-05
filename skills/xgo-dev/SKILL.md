@@ -1,15 +1,17 @@
 ---
 name: xgo-dev
 category: software-development
-version: "2.8.0"
+version: "2.9.0"
 description: |
   XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
   (json`/tpl`/regexp`), LLGo C/Python imports, XGo 1.8 syntax (for..in, autoclosure,
-  autolambda), and SDF philosophy (XGo = Go + domain friendliness, not a trade-off). Triggers: writing
-  Web/CLI/scripts in native XGo, playing to XGo's strengths; xgo-dev, xgo, go+, for..in,
+  autolambda), SDF philosophy (XGo = Go + domain friendliness), and unified ecosystem
+  (XGo := C × Go × Python × JS + Scratch). Triggers: writing Web/CLI/scripts in native
+  XGo, multi-language fusion, optimal path selection; xgo-dev, xgo, go+, for..in,
   for x in, autoclosure, autolambda, XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`,
   xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-mini,
-  spec-full, playground, pure-xgo-patterns, official-project-layout, classfile-vs-go.
+  spec-full, playground, pure-xgo-patterns, official-project-layout, classfile-vs-go,
+  xgo-ecosystem.
 ---
 
 # xgo-dev
@@ -25,7 +27,7 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 - Norms: Mini for daily code; Classfile starts from the filename; interop starts with `-llgo`
 - Distinguish: **verified** / **inferred** / **needs checking**
 
-## 2. Mental Models (3–8)
+## 2. Mental Models (3–9)
 
 | Model | Use | Limitation |
 |------|------|------|
@@ -36,7 +38,8 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | **Classfile first, Go ecosystem as fallback** | Web→yap, CLI→cobra, scripts→gsh | Existing Gin-based code is a compatibility path |
 | **Play to learn syntax, local to learn engineering** | play.xgo.dev; yap/LLGo → local machine | Play is not an engineering environment |
 | **1.8 syntax is a surface layer** | `for..in` binds values; autoclosure defers a `T` expression; autolambda drops `=>` (Classfiles only) | Each has boundaries; do not over-generalize; `for..in` with one variable is not the index |
-| **XGo = Go + SDF, not a trade-off** | XGo compiles to Go; inherits goroutine, channel, performance | Not a separate runtime; same binary, same concurrency model |
+| **XGo = Go + SDF, not a trade-off** | XGo compiles to Go; inherits goroutine, channel, performance; reduces boilerplate, NOT capabilities | Not a separate runtime; same binary, same concurrency model |
+| **XGo := C × Go × Python × JS + Scratch** | Unified ecosystem; multi-language fusion via LLGo; single codebase for Web+AI+data+low-level | JS/TS integration still evolving; LLGo maturity varies by library |
 
 ## 3. Decision Heuristics
 
@@ -50,7 +53,8 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 8. **Classfile mechanics** (gox.mod / class fields / autolambda) → `classfiles.md`
 9. **Spec / syntax / playground** → `spec-mini.md` / `spec-full.md` / `syntax.md` / `playground.md`
 10. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `scenarios.md`
-11. **Not specified** → mark as needing verification and link `sources.md`
+11. **Multi-language fusion / unified ecosystem / C+Python+JS integration / optimal path selection** → `xgo-ecosystem.md`
+12. **Not specified** → mark as needing verification and link `sources.md`
 
 ## 4. Values & Anti-patterns
 
@@ -92,6 +96,7 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | Pure XGo patterns / scenario→feature map | `references/pure-xgo-patterns.md` |
 | Official project layout / yap/cobra structure | `references/official-project-layout.md` |
 | Classfile vs Go / SDF philosophy / complexity | `references/classfile-vs-go.md` |
+| Multi-language fusion / unified ecosystem / optimal path | `references/xgo-ecosystem.md` |
 | Links and installation | `references/sources.md` |
 
 Deliver: ① runnable code/patch ② ≤5 lines of explanation ③ a verification command (including whether `-llgo` / `!` is needed).
