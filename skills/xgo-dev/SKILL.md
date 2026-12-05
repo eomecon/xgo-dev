@@ -1,17 +1,20 @@
 ---
 name: xgo-dev
 category: software-development
-version: "3.1.0"
+version: "3.3.0"
 description: |
   XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
   (json`/tpl`/regexp`), LLGo C/Python imports, XGo 1.8 syntax (for..in, autoclosure,
   autolambda), SDF philosophy (XGo = Go + domain friendliness), unified ecosystem
-  (XGo := C × Go × Python × JS + Scratch), and desktop apps (MyGo integration).
+  (XGo := C × Go × Python × JS + Scratch), desktop apps (MyGo integration),
+  spec-driven development (speckit workflow), and change management (OpenSpec workflow).
   Triggers: writing Web/CLI/scripts/desktop in native XGo, multi-language fusion,
-  optimal path selection; xgo-dev, xgo, go+, for..in, for x in, autoclosure, autolambda,
-  XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`, xml`, html`, Classfile, SDF, yap,
-  cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-full, playground, pure-xgo-patterns,
-  official-project-layout, classfile-vs-go, xgo-ecosystem, desktop-apps, mygo.
+  optimal path selection, development workflow, change management; xgo-dev, xgo, go+,
+  for..in, for x in, autoclosure, autolambda, XGo_Enum, Domain Text, json`, tpl`,
+  regexp`, csv`, xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo,
+  c", py", spec-full, playground, pure-xgo-patterns, official-project-layout,
+  classfile-vs-go, xgo-ecosystem, desktop-apps, mygo, speckit-integration, speckit,
+  sdd, openspec-change-management, openspec, change-management.
 ---
 
 # xgo-dev
@@ -27,7 +30,7 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 - Norms: Mini for daily code; Classfile starts from the filename; interop starts with `-llgo`
 - Distinguish: **verified** / **inferred** / **needs checking**
 
-## 2. Mental Models (3–10)
+## 2. Mental Models (3–12)
 
 | Model | Use | Limitation |
 |------|------|------|
@@ -41,6 +44,8 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | **XGo = Go + SDF, not a trade-off** | XGo compiles to Go; inherits goroutine, channel, performance; reduces boilerplate, NOT capabilities | Not a separate runtime; same binary, same concurrency model |
 | **XGo := C × Go × Python × JS + Scratch** | Unified ecosystem; multi-language fusion via LLGo; single codebase for Web+AI+data+low-level | JS/TS integration still evolving; LLGo maturity varies by library |
 | **Desktop apps: MyGo + XGo syntax** | MyGo is a Go library; XGo provides syntax sugar (literals, lambda, ErrWrap, interpolation); native UI or web pages | MyGo API is evolving; web mode needs Bun; mobile support is experimental |
+| **Spec-driven development: speckit workflow** | Specifications are the source of truth; code is their expression in XGo; maintain software by evolving specs | Speckit is generic; XGo projects need explicit constitution for XGo norms; generated code may need manual XGo-ification |
+| **Change management: OpenSpec workflow** | Specs are living contracts; changes are futures in flight; machine detects, human decides; every behavior change travels through a change folder | OpenSpec is generic; XGo projects need custom config.yaml; generated code needs XGo pure-blood review; best for continuously evolving projects |
 
 ## 3. Decision Heuristics
 
@@ -56,7 +61,9 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 10. **Spec / syntax / playground** → `spec-full.md` / `syntax.md` / `playground.md`
 11. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `xgo-ecosystem.md`
 12. **Multi-language fusion / unified ecosystem / C+Python+JS integration / optimal path selection** → `xgo-ecosystem.md`
-13. **Not specified** → mark as needing verification and link `sources.md`
+13. **Development workflow / spec-driven development / speckit integration** → `speckit-integration.md`
+14. **Change management / OpenSpec workflow / continuous evolution** → `openspec-change-management.md`
+15. **Not specified** → mark as needing verification and link `sources.md`
 
 ## 4. Values & Anti-patterns
 
@@ -102,6 +109,8 @@ If every answer is no, the design may just be "Go that happens to compile", with
 | Official project layout / yap/cobra structure | `references/official-project-layout.md` |
 | Classfile vs Go / SDF philosophy / complexity | `references/classfile-vs-go.md` |
 | Desktop apps / mygo / native UI / web pages | `references/desktop-apps.md` |
+| Spec-driven development / speckit workflow | `references/speckit-integration.md` |
+| Change management / OpenSpec workflow | `references/openspec-change-management.md` |
 | Multi-language fusion / unified ecosystem / optimal path | `references/xgo-ecosystem.md` |
 | Links and installation | `references/sources.md` |
 
