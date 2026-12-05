@@ -1,14 +1,15 @@
 ---
 name: xgo-dev
 category: software-development
-version: "2.7.0"
+version: "2.8.0"
 description: |
   XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
-  (json`/tpl`/regexp`), LLGo C/Python imports, and XGo 1.8 syntax (for..in, autoclosure,
-  autolambda). Triggers: writing Web/CLI/scripts in native XGo, playing to XGo's
-  strengths; xgo-dev, xgo, go+, for..in, for x in, autoclosure, autolambda, XGo_Enum,
-  Domain Text, json`, tpl`, regexp`, csv`, xml`, html`, Classfile, SDF, yap, cobra, gsh,
-  spx, mcp, ydb, LLGo, c", py", spec-mini, spec-full, playground.
+  (json`/tpl`/regexp`), LLGo C/Python imports, XGo 1.8 syntax (for..in, autoclosure,
+  autolambda), and SDF philosophy (XGo = Go + domain friendliness, not a trade-off). Triggers: writing
+  Web/CLI/scripts in native XGo, playing to XGo's strengths; xgo-dev, xgo, go+, for..in,
+  for x in, autoclosure, autolambda, XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`,
+  xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-mini,
+  spec-full, playground, pure-xgo-patterns, official-project-layout, classfile-vs-go.
 ---
 
 # xgo-dev
@@ -24,7 +25,7 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 - Norms: Mini for daily code; Classfile starts from the filename; interop starts with `-llgo`
 - Distinguish: **verified** / **inferred** / **needs checking**
 
-## 2. Mental Models (3–7)
+## 2. Mental Models (3–8)
 
 | Model | Use | Limitation |
 |------|------|------|
@@ -35,33 +36,29 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | **Classfile first, Go ecosystem as fallback** | Web→yap, CLI→cobra, scripts→gsh | Existing Gin-based code is a compatibility path |
 | **Play to learn syntax, local to learn engineering** | play.xgo.dev; yap/LLGo → local machine | Play is not an engineering environment |
 | **1.8 syntax is a surface layer** | `for..in` binds values; autoclosure defers a `T` expression; autolambda drops `=>` (Classfiles only) | Each has boundaries; do not over-generalize; `for..in` with one variable is not the index |
+| **XGo = Go + SDF, not a trade-off** | XGo compiles to Go; inherits goroutine, channel, performance | Not a separate runtime; same binary, same concurrency model |
 
 ## 3. Decision Heuristics
 
-1. **HTTP web** → `yap`; by default do **not** force `-llgo`
-2. **Subcommand CLI** → `cobra`; scripts → `gsh`; STEM games → `spx`
-3. **Pages** → `yap "template", {…}`; or inline `html\`…\`!` (see domain-text-lit; depends on x/net/html)
-4. **Inline JSON/XML/CSV/regex/TPL / Domain Text / `json\``** → `domain-text-lit.md`
-5. **Complex business logic** → same-package `.xgo`/`.go`; the entry point stays a Classfile
-6. **Testing HTTP** → `yaptest`
-7. **ydb** → flag the risk; Go `database/sql` is an option
-8. **Learning syntax / playground** → `playground.md`
-9. **Mini Spec** → `spec-mini.md`; **Full Spec** → `spec-full.md`
-10. **Importing C/Python, `c"`/`py"`, `-llgo`** → `llgo-interop.md` (**not** `tag\`\``)
-11. **Classfile / gox.mod / class fields** → `classfiles.md`
-12. **Iteration** → `for..in` (one variable binds the value); for index/key or assignment → `for..range` → `syntax.md`
-13. **Lazy evaluation / conditional arguments** → autoclosure (`__xgo_autoclosure_`) → `syntax.md`
-14. **Dropping `=>` in a Classfile** → autolambda (per-command opt-in in `gox.mod`) → `classfiles.md`
-15. **Scenarios** → `scenarios.md`
-16. **Not specified** → mark as needing verification and link `sources.md`; the official Domain Text filename is spelled `domian-text-lit.md` (do not "correct" it)
+1. **HTTP web** → `yap` (no `-llgo`); pages → `yap "template", {…}` or `html\`…\`!`; testing → `yaptest`; project layout → `official-project-layout.md`
+2. **Subcommand CLI** → `cobra` (`*_app.gox` + `*_cmd.gox`); scripts → `gsh`; STEM games → `spx`
+3. **Domain Text** (`json\``/`tpl\``/`regexp\``/`csv\``/`xml\``) → `domain-text-lit.md`; **not** `c"`/`py"`
+4. **Complex business logic** → same-package `.xgo`/`.go`; the entry point stays a Classfile
+5. **ydb** → flag the risk; Go `database/sql` is an option
+6. **Importing C/Python** (`c"`/`py"`/`-llgo`) → `llgo-interop.md`
+7. **Iteration** → `for..in` (one variable binds the value) / autoclosure / `for..range` → `syntax.md`
+8. **Classfile mechanics** (gox.mod / class fields / autolambda) → `classfiles.md`
+9. **Spec / syntax / playground** → `spec-mini.md` / `spec-full.md` / `syntax.md` / `playground.md`
+10. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `scenarios.md`
+11. **Not specified** → mark as needing verification and link `sources.md`
 
 ## 4. Values & Anti-patterns
 
-**Aim for**: Mini for daily code, Classfile and Domain Text each in their place, LLGo prerequisites stated, 1.8 syntax boundaries stated, honest TODOs.
+**Aim for**: Mini for daily code, Classfile and Domain Text each in their place, LLGo prerequisites stated, 1.8 syntax boundaries stated, honest TODOs, zero Go boilerplate in `.xgo`.
 
-**Never**: invent Classfiles; pass Gin off as the best path; oversell ydb; force `-llgo` onto yap; call C from the default go backend; describe Domain Text as a full DSL; write `c"` as `c\`\``; present Full Spec or play as a complete engineering environment; describe autolambda as global syntax; treat an unannotated `func() T` as an autoclosure; claim `for v in` binds the index.
+**Never**: invent Classfiles; pass Gin off as the best path; oversell ydb; force `-llgo` onto yap; call C from the default go backend; describe Domain Text as a full DSL; write `c"` as `c\`\``; present Full Spec or play as a complete engineering environment; describe autolambda as global syntax; treat an unannotated `func() T` as an autoclosure; claim `for v in` binds the index; write `package main` or `func main()` in `.xgo`; use `[]int{...}` or `map[string]int{...}` (use `[...]` / `{"k":v}`); use `if err != nil` (use `!` or `?:`); use `fmt.Sprintf` (use `${}` interpolation).
 
-**Tensions**: Mini↔Full; Classfile↔existing Go; Classfile↔LLGo; **Classfile↔Domain Text** (skeleton vs embedded text); `tag\`\``↔`c"`/`py"`; play↔local; **sugar↔runtime semantics** (autolambda/autoclosure).
+**Tensions**: Mini↔Full; Classfile↔existing Go; Classfile↔LLGo; **Classfile↔Domain Text** (skeleton vs embedded text); `tag\`\``↔`c"`/`py"`; play↔local; **sugar↔runtime semantics** (autolambda/autoclosure); **Go boilerplate ↔ XGo pure-blood** (see `classfile-vs-go.md`).
 
 ## 5. Agentic Protocol
 
@@ -92,6 +89,9 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | Short syntax cheat sheet | `references/syntax.md` |
 | Playground levels | `references/playground.md` |
 | Scenarios | `references/scenarios.md` |
+| Pure XGo patterns / scenario→feature map | `references/pure-xgo-patterns.md` |
+| Official project layout / yap/cobra structure | `references/official-project-layout.md` |
+| Classfile vs Go / SDF philosophy / complexity | `references/classfile-vs-go.md` |
 | Links and installation | `references/sources.md` |
 
 Deliver: ① runnable code/patch ② ≤5 lines of explanation ③ a verification command (including whether `-llgo` / `!` is needed).
