@@ -1,16 +1,17 @@
 ---
 name: xgo-dev
 category: software-development
-version: "3.0.0"
+version: "3.1.0"
 description: |
   XGo (formerly Go+ / gop) topic skill: Mini Spec, Classfiles, Domain Text Literals
   (json`/tpl`/regexp`), LLGo C/Python imports, XGo 1.8 syntax (for..in, autoclosure,
-  autolambda), SDF philosophy (XGo = Go + domain friendliness), and unified ecosystem
-  (XGo := C × Go × Python × JS + Scratch). Triggers: writing Web/CLI/scripts in native
-  XGo, multi-language fusion, optimal path selection; xgo-dev, xgo, go+, for..in,
-  for x in, autoclosure, autolambda, XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`,
-  xml`, html`, Classfile, SDF, yap, cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-full,
-  playground, pure-xgo-patterns, official-project-layout, classfile-vs-go, xgo-ecosystem.
+  autolambda), SDF philosophy (XGo = Go + domain friendliness), unified ecosystem
+  (XGo := C × Go × Python × JS + Scratch), and desktop apps (MyGo integration).
+  Triggers: writing Web/CLI/scripts/desktop in native XGo, multi-language fusion,
+  optimal path selection; xgo-dev, xgo, go+, for..in, for x in, autoclosure, autolambda,
+  XGo_Enum, Domain Text, json`, tpl`, regexp`, csv`, xml`, html`, Classfile, SDF, yap,
+  cobra, gsh, spx, mcp, ydb, LLGo, c", py", spec-full, playground, pure-xgo-patterns,
+  official-project-layout, classfile-vs-go, xgo-ecosystem, desktop-apps, mygo.
 ---
 
 # xgo-dev
@@ -26,7 +27,7 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 - Norms: Mini for daily code; Classfile starts from the filename; interop starts with `-llgo`
 - Distinguish: **verified** / **inferred** / **needs checking**
 
-## 2. Mental Models (3–9)
+## 2. Mental Models (3–10)
 
 | Model | Use | Limitation |
 |------|------|------|
@@ -39,21 +40,23 @@ A topic skill (domain toolbox). Neutral, professional tone; runnable example fir
 | **1.8 syntax is a surface layer** | `for..in` binds values; autoclosure defers a `T` expression; autolambda drops `=>` (Classfiles only) | Each has boundaries; do not over-generalize; `for..in` with one variable is not the index |
 | **XGo = Go + SDF, not a trade-off** | XGo compiles to Go; inherits goroutine, channel, performance; reduces boilerplate, NOT capabilities | Not a separate runtime; same binary, same concurrency model |
 | **XGo := C × Go × Python × JS + Scratch** | Unified ecosystem; multi-language fusion via LLGo; single codebase for Web+AI+data+low-level | JS/TS integration still evolving; LLGo maturity varies by library |
+| **Desktop apps: MyGo + XGo syntax** | MyGo is a Go library; XGo provides syntax sugar (literals, lambda, ErrWrap, interpolation); native UI or web pages | MyGo API is evolving; web mode needs Bun; mobile support is experimental |
 
 ## 3. Decision Heuristics
 
 1. **HTTP web** → `yap` (no `-llgo`); pages → `yap "template", {…}` or `html\`…\`!`; testing → `yaptest`; project layout → `official-project-layout.md`
 2. **Subcommand CLI** → `cobra` (`*_app.gox` + `*_cmd.gox`); scripts → `gsh`; STEM games → `spx`
-3. **Domain Text** (`json\``/`tpl\``/`regexp\``/`csv\``/`xml\``) → `domain-text-lit.md`; **not** `c"`/`py"`
-4. **Complex business logic** → same-package `.xgo`/`.go`; the entry point stays a Classfile
-5. **ydb** → flag the risk; Go `database/sql` is an option
-6. **Importing C/Python** (`c"`/`py"`/`-llgo`) → `llgo-interop.md`
-7. **Iteration** → `for..in` (one variable binds the value) / autoclosure / `for..range` → `syntax.md`
-8. **Classfile mechanics** (gox.mod / class fields / autolambda) → `classfiles.md`
-9. **Spec / syntax / playground** → `spec-full.md` / `syntax.md` / `playground.md`
-10. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `xgo-ecosystem.md`
-11. **Multi-language fusion / unified ecosystem / C+Python+JS integration / optimal path selection** → `xgo-ecosystem.md`
-12. **Not specified** → mark as needing verification and link `sources.md`
+3. **Desktop apps** → `mygo` (native UI or web pages); project layout and XGo integration → `desktop-apps.md`
+4. **Domain Text** (`json\``/`tpl\``/`regexp\``/`csv\``/`xml\``) → `domain-text-lit.md`; **not** `c"`/`py"`
+5. **Complex business logic** → same-package `.xgo`/`.go`; the entry point stays a Classfile
+6. **ydb** → flag the risk; Go `database/sql` is an option
+7. **Importing C/Python** (`c"`/`py"`/`-llgo`) → `llgo-interop.md`
+8. **Iteration** → `for..in` (one variable binds the value) / autoclosure / `for..range` → `syntax.md`
+9. **Classfile mechanics** (gox.mod / class fields / autolambda) → `classfiles.md`
+10. **Spec / syntax / playground** → `spec-full.md` / `syntax.md` / `playground.md`
+11. **Scenario → feature map / pure XGo patterns / why not Go** → `pure-xgo-patterns.md` / `classfile-vs-go.md` / `xgo-ecosystem.md`
+12. **Multi-language fusion / unified ecosystem / C+Python+JS integration / optimal path selection** → `xgo-ecosystem.md`
+13. **Not specified** → mark as needing verification and link `sources.md`
 
 ## 4. Values & Anti-patterns
 
@@ -98,6 +101,7 @@ If every answer is no, the design may just be "Go that happens to compile", with
 | Pure XGo patterns / 6 iron rules / code examples | `references/pure-xgo-patterns.md` |
 | Official project layout / yap/cobra structure | `references/official-project-layout.md` |
 | Classfile vs Go / SDF philosophy / complexity | `references/classfile-vs-go.md` |
+| Desktop apps / mygo / native UI / web pages | `references/desktop-apps.md` |
 | Multi-language fusion / unified ecosystem / optimal path | `references/xgo-ecosystem.md` |
 | Links and installation | `references/sources.md` |
 
